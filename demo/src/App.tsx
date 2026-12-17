@@ -121,7 +121,7 @@ export default function App() {
         <Chip size="small" label="demo" color="primary" />
       </Box>
       {groups.map((g) => (
-        <List key={g.title} dense subheader={<ListSubheader sx={{ bgcolor: 'transparent', lineHeight: '32px', fontWeight: 600 }}>{g.title}</ListSubheader>} sx={{ px: 1.5 }}>
+        <List key={g.title} dense subheader={<ListSubheader disableSticky sx={{ bgcolor: 'transparent', lineHeight: '32px', fontWeight: 600 }}>{g.title}</ListSubheader>} sx={{ px: 1.5 }}>
           {g.pages.map(({ id, label, icon: Icon }) => (
             <ListItemButton key={id} href={`#${id}`} selected={page.id === id} onClick={() => setOpen(false)} sx={{ borderRadius: 2, mb: 0.25 }}>
               <ListItemIcon sx={{ minWidth: 36 }}><Icon /></ListItemIcon>
