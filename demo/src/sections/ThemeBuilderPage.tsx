@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Box, Card, CardContent, Stack, ThemeBuilder, ThemePreview, useThemeBuilder } from '@mv/ui-kit';
+import { Box, Card, CardContent, Stack, ThemeBuilder, ThemePreview, useThemeBuilder } from '@mattiavalerio/ui-kit';
 import Foundations from './Foundations';
 import Inputs from './Inputs';
 import DataDisplay from './DataDisplay';

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import {
   Box, Button, Chip, CodeBlock, ColorModeToggle, ConfirmDialog, EmptyState, Grid, PageHeader, Paper, PriceTag, ProductCard,
   QuantitySelector, SearchField, SectionCard, Stack, StatCard, StatusChip, TextField, Typography,
-} from '@mv/ui-kit';
+} from '@mattiavalerio/ui-kit';
 import PaymentsIcon from '@mui/icons-material/PaymentsOutlined';
 import ShoppingBagIcon from '@mui/icons-material/ShoppingBagOutlined';
 import PeopleIcon from '@mui/icons-material/PeopleOutlined';

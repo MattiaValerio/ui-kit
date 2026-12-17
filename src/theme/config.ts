@@ -81,7 +81,7 @@ export const shadowPresets: Record<ShadowStyle, { card: string; popover: string;
 };
 
 /** Nome del pacchetto usato negli import del codice generato */
-export const PACKAGE_NAME = '@mv/ui-kit';
+export const PACKAGE_NAME = '@mattiavalerio/ui-kit';
 
 /** Solo i valori diversi dal default, come oggetto letterale TypeScript */
 function configDiffLiteral(config: ThemeConfig, indent: string): string {

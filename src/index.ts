@@ -33,6 +33,6 @@ export { useThemeBuilder, type UseThemeBuilderOptions } from './theme-builder/us
 export { themePresets, fontOptions, type ThemePreset } from './theme-builder/presets';
 
 // ── Tutti i componenti standard di Material UI ─────────────────
-// Nei progetti si importa tutto da qui: import { Button, Card } from '@mv/ui-kit'
+// Nei progetti si importa tutto da qui: import { Button, Card } from '@mattiavalerio/ui-kit'
 export * from '@mui/material';
 export { useColorScheme, alpha, styled, useTheme } from '@mui/material/styles';

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, CircularProgress } from '@mv/ui-kit';
+import { Button, CircularProgress } from '@mattiavalerio/ui-kit';
 
 /** Bottone con stato di caricamento (usa la prop `loading` di MUI) */
 export function LoadingButton() {

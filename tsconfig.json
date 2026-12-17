@@ -15,7 +15,7 @@
       "DOM.Iterable"
     ],
     "paths": {
-      "@mv/ui-kit": [
+      "@mattiavalerio/ui-kit": [
         "./src/index.ts"
       ]
     }

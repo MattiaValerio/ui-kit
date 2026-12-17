@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Box, Card, CardContent, Grid, Typography, PageHeader } from '@mv/ui-kit';
+import { Box, Card, CardContent, Grid, Typography, PageHeader } from '@mattiavalerio/ui-kit';
 
 /** Intestazione di una pagina della demo */
 export function Section({ title, description, children }: { title: string; description?: string; children: ReactNode }) {

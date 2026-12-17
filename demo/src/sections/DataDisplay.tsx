@@ -1,7 +1,7 @@
 import {
   Avatar, AvatarGroup, Badge, Chip, Divider, List, ListItem, ListItemAvatar, ListItemButton, ListItemIcon, ListItemText,
   Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Tooltip, Typography, Button, IconButton,
-} from '@mv/ui-kit';
+} from '@mattiavalerio/ui-kit';
 import MailIcon from '@mui/icons-material/MailOutlined';
 import InboxIcon from '@mui/icons-material/Inbox';
 import StarIcon from '@mui/icons-material/StarBorder';

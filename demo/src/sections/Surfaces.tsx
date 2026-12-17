@@ -1,7 +1,7 @@
 import {
   Accordion, AccordionDetails, AccordionSummary, AppBar, Box, Button, Card, CardActions, CardContent, CardHeader,
   Avatar, IconButton, Paper, Stack, Toolbar, Typography,
-} from '@mv/ui-kit';
+} from '@mattiavalerio/ui-kit';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import MenuIcon from '@mui/icons-material/Menu';
 import MoreVertIcon from '@mui/icons-material/MoreVert';

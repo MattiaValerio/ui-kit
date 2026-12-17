@@ -1,4 +1,4 @@
-# @mv/ui-kit
+# @mattiavalerio/ui-kit
 
 [Demo online](https://mattiavalerio.github.io/ui-kit/) · [Theme builder](https://mattiavalerio.github.io/ui-kit/#theme-builder)
 
@@ -29,14 +29,14 @@ npm run demo          # http://localhost:5173 — si aggiorna live mentre modifi
 npm run demo:build    # sito statico in demo/dist (pubblicabile ad es. su GitHub Pages)
 ```
 
-La demo importa `@mv/ui-kit` come un progetto vero; un alias in `demo/vite.config.ts`
+La demo importa `@mattiavalerio/ui-kit` come un progetto vero; un alias in `demo/vite.config.ts`
 la fa puntare ai sorgenti in `src/`, così non serve ricompilare la libreria.
 
 ## Cosa contiene
 
 - **Tema custom** con design tokens in un solo file (`src/theme/tokens.ts`)
 - **Modalità chiara/scura** con CSS variables (nessun flash al caricamento), segue il sistema operativo
-- **Tutti i componenti MUI** riesportati: `import { Button, Card, TextField } from '@mv/ui-kit'`
+- **Tutti i componenti MUI** riesportati: `import { Button, Card, TextField } from '@mattiavalerio/ui-kit'`
 - **Estensioni del tema** tipizzate: variante `variant="soft"` per Button, colore `color="neutral"`
 - **Componenti propri** (vedi sotto) e un **Theme Builder** da integrare in ogni applicazione
 - **Modalità scura** nero + grigi neutri (nessuna sfumatura blu)
@@ -45,12 +45,12 @@ la fa puntare ai sorgenti in `src/`, così non serve ricompilare la libreria.
 ## Uso in un progetto
 
 ```bash
-npm install @mv/ui-kit @mui/material @emotion/react @emotion/styled
+npm install @mattiavalerio/ui-kit @mui/material @emotion/react @emotion/styled
 ```
 
 ```tsx
 // main.tsx
-import { UIProvider } from '@mv/ui-kit';
+import { UIProvider } from '@mattiavalerio/ui-kit';
 
 createRoot(document.getElementById('root')!).render(
   <UIProvider>
@@ -60,7 +60,7 @@ createRoot(document.getElementById('root')!).render(
 ```
 
 ```tsx
-import { Button, Card, CardContent, TextField, PageHeader, ColorModeToggle } from '@mv/ui-kit';
+import { Button, Card, CardContent, TextField, PageHeader, ColorModeToggle } from '@mattiavalerio/ui-kit';
 
 <PageHeader title="Clienti" actions={<Button variant="soft">Esporta</Button>} />
 ```
@@ -136,7 +136,7 @@ I font proposti vanno caricati dall'applicazione (es. `@fontsource-variable/inte
 ### Personalizzare il tema per un singolo progetto
 
 ```tsx
-import { UIProvider, createAppTheme } from '@mv/ui-kit';
+import { UIProvider, createAppTheme } from '@mattiavalerio/ui-kit';
 
 const theme = createAppTheme({
   colors: { primary: '#00AA77' },     // vale per chiaro e scuro, sfumature ricalcolate
@@ -191,9 +191,9 @@ in `src/theme/components.ts` (MuiButton → root) e in `createAppTheme.ts` (typo
 
 ## Pubblicazione su npm
 
-Il pacchetto si chiama **`@mv/ui-kit`**. Per pubblicarlo sotto lo scope `@mv` devi possedere su npm
-l'utente o l'organizzazione **`mv`**; se non è tuo, crea un'organizzazione (npmjs.com → Add Organization)
-oppure cambia lo scope in `package.json` (es. `@mattiavalerio/ui-kit`) e in `src/theme/config.ts` (`PACKAGE_NAME`).
+Il pacchetto si chiama **`@mattiavalerio/ui-kit`**: lo scope deve coincidere con il tuo **username npm**
+(`mattiavalerio`). Se su npm hai un altro username, cambia lo scope in `package.json` e in
+`src/theme/config.ts` (`PACKAGE_NAME`, usato nel codice generato dal Theme Builder).
 
 **Automatica (consigliata)** con il workflow `.github/workflows/publish.yml`:
 

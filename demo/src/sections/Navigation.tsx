@@ -3,7 +3,7 @@ import {
   BottomNavigation, BottomNavigationAction, Breadcrumbs, Button, Drawer, Link, List, ListItemButton, ListItemText,
   Menu, MenuItem, Pagination, Paper, SpeedDial, SpeedDialAction, SpeedDialIcon, Stack, Step, StepLabel, Stepper,
   Tab, Tabs, Typography, Box,
-} from '@mv/ui-kit';
+} from '@mattiavalerio/ui-kit';
 import HomeIcon from '@mui/icons-material/HomeOutlined';
 import FavoriteIcon from '@mui/icons-material/FavoriteBorder';
 import PersonIcon from '@mui/icons-material/PersonOutlined';

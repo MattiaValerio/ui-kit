@@ -1,4 +1,4 @@
-import { Box, Paper, Stack, Typography, tokens, useTheme } from '@mv/ui-kit';
+import { Box, Paper, Stack, Typography, tokens, useTheme } from '@mattiavalerio/ui-kit';
 import { Demo, Section } from '../Demo';
 
 const paletteKeys = ['primary', 'secondary', 'success', 'warning', 'error', 'info', 'neutral'] as const;

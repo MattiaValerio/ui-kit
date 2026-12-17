@@ -1,4 +1,4 @@
-import { Box, Container, Grid, Stack, Typography, ImageList, ImageListItem } from '@mv/ui-kit';
+import { Box, Container, Grid, Stack, Typography, ImageList, ImageListItem } from '@mattiavalerio/ui-kit';
 import { Demo, Section } from '../Demo';
 
 const Cell = ({ children, h = 56 }: { children: React.ReactNode; h?: number }) => (

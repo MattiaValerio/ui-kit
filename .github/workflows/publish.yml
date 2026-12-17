@@ -1,6 +1,6 @@
-# Pubblica @mv/ui-kit su npm quando crei una Release su GitHub (es. tag v0.3.0).
+# Pubblica @mattiavalerio/ui-kit su npm quando crei una Release su GitHub (es. tag v0.3.0).
 # Requisito una tantum: secret NPM_TOKEN (Settings → Secrets and variables → Actions),
-# un "granular access token" npm con permesso di pubblicazione sullo scope @mv.
+# un "granular access token" npm con permesso di pubblicazione sullo scope @mattiavalerio.
 name: Pubblica su npm
 
 on:

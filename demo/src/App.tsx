@@ -2,7 +2,7 @@ import { useEffect, useState, type ComponentType } from 'react';
 import {
   AppBar, Box, ColorModeToggle, Drawer, IconButton, List, ListItemButton, ListItemIcon, ListItemText, ListSubheader,
   Toolbar, Typography, Chip, useMediaQuery, useTheme,
-} from '@mv/ui-kit';
+} from '@mattiavalerio/ui-kit';
 import BrushIcon from '@mui/icons-material/BrushOutlined';
 import ThemeBuilderPage from './sections/ThemeBuilderPage';
 import MenuIcon from '@mui/icons-material/Menu';
