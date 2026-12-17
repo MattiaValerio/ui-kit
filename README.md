@@ -13,6 +13,9 @@ ombre morbide, angoli 8/12px, input ampi, font Geist.
 
 ## Demo dei componenti
 
+**Online:** https://mattiavalerio.github.io/ui-kit/ (aggiornata automaticamente a ogni push su `main`
+dal workflow `.github/workflows/demo-pages.yml`)
+
 Nella cartella `demo/` c'è una piccola app React (Vite) che mostra **tutti i componenti** con il tema:
 fondamenta (colori, tipografia, ombre), input, visualizzazione dati, feedback, superfici,
 navigazione, layout, i componenti propri della libreria e una pagina d'esempio di un negozio.
