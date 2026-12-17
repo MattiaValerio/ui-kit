@@ -3,7 +3,7 @@ import {
   Autocomplete, Button, ButtonGroup, Checkbox, Fab, FormControl, FormControlLabel, FormLabel, IconButton,
   InputAdornment, InputLabel, MenuItem, Radio, RadioGroup, Rating, Select, Slider, Stack, Switch, TextField,
   ToggleButton, ToggleButtonGroup, Typography,
-} from '@tuo-scope/ui';
+} from '@mv/ui-kit';
 import { LoadingButton } from '../LoadingButton';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteIcon from '@mui/icons-material/DeleteOutlined';

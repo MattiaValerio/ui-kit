@@ -7,9 +7,9 @@ export default defineConfig({
   // Percorsi relativi: la build funziona anche su GitHub Pages o in una sottocartella
   base: './',
   resolve: {
-    // La demo importa '@tuo-scope/ui' come un progetto vero, ma legge i sorgenti:
+    // La demo importa '@mv/ui-kit' come un progetto vero, ma legge i sorgenti:
     // le modifiche alla libreria si vedono subito, senza ribuild.
-    alias: { '@tuo-scope/ui': fileURLToPath(new URL('../src/index.ts', import.meta.url)) },
+    alias: { '@mv/ui-kit': fileURLToPath(new URL('../src/index.ts', import.meta.url)) },
   },
   build: { outDir: 'dist', emptyOutDir: true, chunkSizeWarningLimit: 1500 },
 });

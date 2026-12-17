@@ -17,3 +17,5 @@ export const CopyIcon = make('M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12zm3 4H8c-1.1 0-2 
 export const CheckIcon = make('M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z');
 export const TuneIcon = make('M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z');
 export const WarningIcon = make('M1 21h22L12 2zm12-3h-2v-2h2zm0-4h-2v-4h2z');
+export const DownloadIcon = make('M19 9h-4V3H9v6H5l7 7zM5 18v2h14v-2z');
+export const CodeIcon = make('M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6z');

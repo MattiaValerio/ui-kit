@@ -1,18 +1,14 @@
 import { useState } from 'react';
 import {
-  Box, Button, Chip, ColorModeToggle, ConfirmDialog, EmptyState, Grid, PageHeader, Paper, PriceTag, ProductCard,
+  Box, Button, Chip, CodeBlock, ColorModeToggle, ConfirmDialog, EmptyState, Grid, PageHeader, Paper, PriceTag, ProductCard,
   QuantitySelector, SearchField, SectionCard, Stack, StatCard, StatusChip, TextField, Typography,
-} from '@tuo-scope/ui';
+} from '@mv/ui-kit';
 import PaymentsIcon from '@mui/icons-material/PaymentsOutlined';
 import ShoppingBagIcon from '@mui/icons-material/ShoppingBagOutlined';
 import PeopleIcon from '@mui/icons-material/PeopleOutlined';
 import { Demo, Section } from '../Demo';
 
-const Code = ({ children }: { children: string }) => (
-  <Box component="pre" sx={{ m: 0, mt: 2, p: 2, borderRadius: 2, bgcolor: 'action.hover', fontSize: 12.5, overflowX: 'auto', fontFamily: 'ui-monospace, Menlo, monospace' }}>
-    {children}
-  </Box>
-);
+const Code = ({ children }: { children: string }) => <CodeBlock code={children} title="tsx" lineNumbers={false} sx={{ mt: 2 }} />;
 const Img = ({ hue }: { hue: number }) => <Box sx={{ width: 1, height: 1, bgcolor: `hsl(${hue} 40% 90%)` }} />;
 
 export default function Custom() {

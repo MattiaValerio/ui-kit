@@ -14,7 +14,7 @@ export interface AppThemeOptions extends ThemeOptions {
   colors?: AppColors;
 }
 
-function buildThemeOptions(cfg: ThemeConfig, colorOverrides: AppColors = {}): ThemeOptions {
+function buildThemeOptions(cfg: ThemeConfig, colorOverrides: AppColors = {}, cssVariables: ThemeOptions['cssVariables'] = { colorSchemeSelector: 'class' }): ThemeOptions {
   const light: Record<string, PaletteColorOptions> = {};
   const dark: Record<string, PaletteColorOptions> = {};
   for (const key of Object.keys(cfg.colors) as ColorKey[]) {
@@ -28,7 +28,7 @@ function buildThemeOptions(cfg: ThemeConfig, colorOverrides: AppColors = {}): Th
   const headings = { fontWeight: 700, lineHeight: 1.3 };
   const rem = (px: number) => `${px / 16}rem`;
   return {
-    cssVariables: { colorSchemeSelector: 'class' },
+    cssVariables,
     colorSchemes: {
       light: { palette: { ...light, grey: tokens.gray, background: tokens.light.background, text: tokens.light.text, divider: tokens.light.divider } },
       dark: { palette: { ...dark, grey: tokens.darkGray, background: tokens.dark.background, text: tokens.dark.text, divider: tokens.dark.divider } },
@@ -61,8 +61,8 @@ function buildThemeOptions(cfg: ThemeConfig, colorOverrides: AppColors = {}): Th
  *   createAppTheme({ config: { borderRadius: 4, shadowStyle: 'flat' } })   // come il Theme Builder
  *   createAppTheme({ typography: { h1: { fontSize: '4rem' } } })            // qualsiasi opzione MUI
  */
-export function createAppTheme({ config, colors, ...overrides }: AppThemeOptions = {}) {
-  return createTheme(buildThemeOptions(resolveThemeConfig(config), colors), overrides);
+export function createAppTheme({ config, colors, cssVariables, ...overrides }: AppThemeOptions = {}) {
+  return createTheme(buildThemeOptions(resolveThemeConfig(config), colors, cssVariables), overrides);
 }
 
 export const baseThemeOptions: ThemeOptions = buildThemeOptions(resolveThemeConfig());

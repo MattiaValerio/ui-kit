@@ -7,6 +7,10 @@ import '@mui/material/Button';
 import '@mui/material/Chip';
 
 declare module '@mui/material/styles' {
+  /** Il tema usa le variabili CSS (theme.vars e prop del ThemeProvider dedicate) */
+  interface CssThemeVariables {
+    enabled: true;
+  }
   interface Palette {
     neutral: Palette['primary'];
   }

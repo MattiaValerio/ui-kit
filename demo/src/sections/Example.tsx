@@ -1,7 +1,7 @@
 import {
   Box, Button, Card, CardContent, Checkbox, Divider, FormControlLabel, Grid, MenuItem, PageHeader, ProductCard, Stack,
   Step, StepLabel, Stepper, TextField, Typography,
-} from '@tuo-scope/ui';
+} from '@mv/ui-kit';
 
 const products = [
   { name: 'Smart Watch Black', price: 187, old: 250, hue: 220 },

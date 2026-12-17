@@ -80,22 +80,61 @@ export const shadowPresets: Record<ShadowStyle, { card: string; popover: string;
   },
 };
 
-/** Genera il codice da incollare in un'applicazione per riusare la configurazione */
-export function themeConfigToCode(config: ThemeConfig): string {
-  const diff: Partial<ThemeConfig> = {};
+/** Nome del pacchetto usato negli import del codice generato */
+export const PACKAGE_NAME = '@mv/ui-kit';
+
+/** Solo i valori diversi dal default, come oggetto letterale TypeScript */
+function configDiffLiteral(config: ThemeConfig, indent: string): string {
+  const diff: Record<string, unknown> = {};
   const colors = Object.fromEntries(
     Object.entries(config.colors).filter(([k, v]) => v.toLowerCase() !== defaultThemeConfig.colors[k as ColorKey].toLowerCase()),
   );
-  if (Object.keys(colors).length) diff.colors = colors as ThemeConfig['colors'];
+  if (Object.keys(colors).length) diff.colors = colors;
   for (const k of Object.keys(config) as (keyof ThemeConfig)[]) {
-    if (k !== 'colors' && config[k] !== defaultThemeConfig[k]) (diff as Record<string, unknown>)[k] = config[k];
+    if (k !== 'colors' && config[k] !== defaultThemeConfig[k]) diff[k] = config[k];
   }
-  const body = JSON.stringify(diff, null, 2).replace(/"([a-zA-Z]+)":/g, '$1:').replace(/"/g, "'");
-  return `import { createAppTheme, UIProvider } from '@tuo-scope/ui';
+  return JSON.stringify(diff, null, 2)
+    .replace(/"([a-zA-Z]+)":/g, '$1:')
+    .replace(/"/g, "'")
+    .split('\n')
+    .join('\n' + indent);
+}
+
+/** Snippet breve da incollare in un'applicazione */
+export function themeConfigToCode(config: ThemeConfig): string {
+  return `import { createAppTheme, UIProvider } from '${PACKAGE_NAME}';
 
 const theme = createAppTheme({
-  config: ${body.split('\n').join('\n  ')},
+  config: ${configDiffLiteral(config, '  ')},
 });
 
 <UIProvider theme={theme}>…</UIProvider>`;
+}
+
+/** File completo AppThemeProvider.tsx, pronto da aggiungere a un progetto */
+export function themeConfigToProviderFile(config: ThemeConfig): string {
+  return `// AppThemeProvider.tsx — generato con il Theme Builder di ${PACKAGE_NAME}
+import type { ReactNode } from 'react';
+import { createAppTheme, UIProvider } from '${PACKAGE_NAME}';
+
+/** Tema dell'applicazione (solo le differenze rispetto al tema di default) */
+export const theme = createAppTheme({
+  config: ${configDiffLiteral(config, '  ')},
+});
+
+export interface AppThemeProviderProps {
+  children: ReactNode;
+  /** Modalità iniziale: 'light' | 'dark' | 'system' */
+  defaultMode?: 'light' | 'dark' | 'system';
+}
+
+/** Da mettere una volta nella root: <AppThemeProvider><App /></AppThemeProvider> */
+export function AppThemeProvider({ children, defaultMode = 'system' }: AppThemeProviderProps) {
+  return (
+    <UIProvider theme={theme} defaultMode={defaultMode}>
+      {children}
+    </UIProvider>
+  );
+}
+`;
 }

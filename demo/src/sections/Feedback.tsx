@@ -2,7 +2,7 @@ import { useState } from 'react';
 import {
   Alert, AlertTitle, Backdrop, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogContentText,
   DialogTitle, LinearProgress, Skeleton, Snackbar, Stack, Box,
-} from '@tuo-scope/ui';
+} from '@mv/ui-kit';
 import { Demo, Section } from '../Demo';
 
 export default function Feedback() {

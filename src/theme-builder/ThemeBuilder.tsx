@@ -10,9 +10,10 @@ import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import { useColorScheme } from '@mui/material/styles';
-import { themeConfigToCode, type ColorKey, type ThemeConfig } from '../theme/config';
+import { themeConfigToProviderFile, type ColorKey, type ThemeConfig } from '../theme/config';
+import { ThemeExportDialog, downloadTextFile } from './ThemeExportDialog';
 import { fontOptions, themePresets } from './presets';
-import { CheckIcon, CopyIcon } from '../components/icons';
+import { CodeIcon, DownloadIcon } from '../components/icons';
 
 export interface ThemeBuilderProps {
   value: ThemeConfig;
@@ -21,6 +22,12 @@ export interface ThemeBuilderProps {
   onReset?: () => void;
   /** Nasconde la sezione di esportazione del codice */
   hideExport?: boolean;
+  /**
+   * Modalità controllata dal builder. Se assente, il selettore cambia la modalità dell'applicazione;
+   * se presente (es. con <ThemePreview mode={…} />) cambia solo l'anteprima.
+   */
+  mode?: 'light' | 'dark';
+  onModeChange?: (mode: 'light' | 'dark') => void;
 }
 
 const colorLabels: Record<ColorKey, string> = {
@@ -57,23 +64,14 @@ function ColorInput({ label, value, onChange }: { label: string; value: string; 
   );
 }
 
-function CopyButton({ text, label }: { text: string; label: string }) {
-  const [done, setDone] = useState(false);
-  return (
-    <Button size="small" variant="soft" startIcon={done ? <CheckIcon /> : <CopyIcon />}
-      onClick={async () => { await navigator.clipboard?.writeText(text); setDone(true); setTimeout(() => setDone(false), 1500); }}>
-      {done ? 'Copiato' : label}
-    </Button>
-  );
-}
-
 /** Pannello per personalizzare il tema dal vivo. Le modifiche passano da `onChange`. */
-export function ThemeBuilder({ value, onChange, onReset, hideExport }: ThemeBuilderProps) {
-  const { mode, setMode } = useColorScheme();
+export function ThemeBuilder({ value, onChange, onReset, hideExport, mode: previewMode, onModeChange }: ThemeBuilderProps) {
+  const app = useColorScheme();
+  const controlled = onModeChange != null;
   const set = <K extends keyof ThemeConfig>(key: K, v: ThemeConfig[K]) => onChange({ ...value, [key]: v });
   const activePreset = themePresets.find((p) => JSON.stringify(p.config) === JSON.stringify(value))?.name;
   const fontValue = fontOptions.some((f) => f.value === value.fontFamily) ? value.fontFamily : '__custom';
-  const code = themeConfigToCode(value);
+  const [exportOpen, setExportOpen] = useState(false);
 
   return (
     <Stack spacing={3.5}>
@@ -89,10 +87,12 @@ export function ThemeBuilder({ value, onChange, onReset, hideExport }: ThemeBuil
       </Group>
 
       <Group title="Modalità">
-        <ToggleButtonGroup exclusive size="small" fullWidth value={mode ?? 'system'} onChange={(_, m) => m && setMode(m)}>
+        <ToggleButtonGroup exclusive size="small" fullWidth
+          value={controlled ? previewMode ?? 'light' : app.mode ?? 'system'}
+          onChange={(_, m) => { if (!m) return; if (controlled) onModeChange(m); else app.setMode(m); }}>
           <ToggleButton value="light">Chiaro</ToggleButton>
           <ToggleButton value="dark">Scuro</ToggleButton>
-          <ToggleButton value="system">Sistema</ToggleButton>
+          {!controlled && <ToggleButton value="system">Sistema</ToggleButton>}
         </ToggleButtonGroup>
       </Group>
 
@@ -142,13 +142,15 @@ export function ThemeBuilder({ value, onChange, onReset, hideExport }: ThemeBuil
 
       {!hideExport && (
         <Group title="Esporta">
-          <Box component="pre" sx={{ m: 0, p: 1.5, borderRadius: 1, bgcolor: 'action.hover', fontSize: 12, fontFamily: 'ui-monospace, Menlo, monospace', overflowX: 'auto', maxHeight: 240 }}>
-            {code}
-          </Box>
-          <Stack direction="row" spacing={1} sx={{ mt: 1.5 }}>
-            <CopyButton text={code} label="Copia codice" />
-            <CopyButton text={JSON.stringify(value, null, 2)} label="Copia JSON" />
+          <Stack spacing={1}>
+            <Button variant="contained" startIcon={<DownloadIcon />} sx={{ textTransform: 'none' }} onClick={() => downloadTextFile('AppThemeProvider.tsx', themeConfigToProviderFile(value))}>
+              Scarica AppThemeProvider.tsx
+            </Button>
+            <Button variant="outlined" startIcon={<CodeIcon />} sx={{ textTransform: 'none' }} onClick={() => setExportOpen(true)}>
+              Vedi e copia il codice
+            </Button>
           </Stack>
+          <ThemeExportDialog open={exportOpen} onClose={() => setExportOpen(false)} config={value} />
         </Group>
       )}
 

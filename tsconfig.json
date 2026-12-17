@@ -15,7 +15,7 @@
       "DOM.Iterable"
     ],
     "paths": {
-      "@tuo-scope/ui": [
+      "@mv/ui-kit": [
         "./src/index.ts"
       ]
     }

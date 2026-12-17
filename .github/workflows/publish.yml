@@ -1,0 +1,38 @@
+# Pubblica @mv/ui-kit su npm quando crei una Release su GitHub (es. tag v0.3.0).
+# Requisito una tantum: secret NPM_TOKEN (Settings → Secrets and variables → Actions),
+# un "granular access token" npm con permesso di pubblicazione sullo scope @mv.
+name: Pubblica su npm
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # provenance: npm mostra da quale commit/workflow è stato creato il pacchetto
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - name: Controlla che il tag corrisponda alla versione
+        if: github.event_name == 'release'
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$VERSION" ]; then
+            echo "Il tag ($GITHUB_REF_NAME) non corrisponde a package.json ($VERSION)"; exit 1
+          fi
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
