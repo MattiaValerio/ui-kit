@@ -27,6 +27,8 @@ import Example from './sections/Example';
 import DataGridSection from './sections/DataGridSection';
 import DatePickersSection from './sections/DatePickersSection';
 import SchedulerSection from './sections/SchedulerSection';
+import ChartsSection from './sections/ChartsSection';
+import ChartIcon from '@mui/icons-material/InsertChartOutlined';
 import DataGridIcon from '@mui/icons-material/DatasetOutlined';
 import EventIcon from '@mui/icons-material/EventOutlined';
 import CalendarIcon from '@mui/icons-material/CalendarMonthOutlined';
@@ -51,6 +53,7 @@ const groups: { title: string; pages: Page[] }[] = [
       { id: 'data-grid', label: 'Tabelle dati', icon: DataGridIcon, Component: DataGridSection },
       { id: 'date', label: 'Date e orari', icon: EventIcon, Component: DatePickersSection },
       { id: 'calendario', label: 'Calendario', icon: CalendarIcon, Component: SchedulerSection },
+      { id: 'grafici', label: 'Grafici', icon: ChartIcon, Component: ChartsSection },
     ],
   },
   {

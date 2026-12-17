@@ -11,6 +11,7 @@ import Custom from './Custom';
 import DataGridSection from './DataGridSection';
 import DatePickersSection from './DatePickersSection';
 import SchedulerSection from './SchedulerSection';
+import ChartsSection from './ChartsSection';
 import { PreviewContext } from '../Demo';
 
 /**
@@ -37,6 +38,7 @@ export default function ThemeBuilderPage() {
           <Surfaces />
           <Navigation />
           <Layout />
+          <ChartsSection />
           <DataGridSection />
           <DatePickersSection />
           <SchedulerSection />

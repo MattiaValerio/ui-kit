@@ -7,6 +7,7 @@ export default defineConfig({
     'data-grid': 'src/x/data-grid.tsx',
     'date-pickers': 'src/x/date-pickers.tsx',
     scheduler: 'src/x/scheduler.tsx',
+    charts: 'src/x/charts.tsx',
   },
   format: ['esm', 'cjs'],
   dts: true,

@@ -1,3 +1,4 @@
+import Box from '@mui/material/Box';
 import type { ReactNode } from 'react';
 import Avatar from '@mui/material/Avatar';
 import Card from '@mui/material/Card';
@@ -15,10 +16,12 @@ export interface StatCardProps {
   changeLabel?: string;
   icon?: ReactNode;
   color?: 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'error' | 'neutral';
+  /** Contenuto in fondo alla card, es. una SparkLineChart da '@mattiavalerio/ui-kit/charts' */
+  chart?: ReactNode;
 }
 
 /** Card KPI per dashboard: etichetta, valore, variazione e icona. */
-export function StatCard({ label, value, change, changeLabel, icon, color = 'primary' }: StatCardProps) {
+export function StatCard({ label, value, change, changeLabel, icon, color = 'primary', chart }: StatCardProps) {
   const up = (change ?? 0) >= 0;
   return (
     <Card sx={{ height: '100%' }}>
@@ -43,6 +46,7 @@ export function StatCard({ label, value, change, changeLabel, icon, color = 'pri
             {changeLabel && <Typography variant="body2" color="text.secondary">{changeLabel}</Typography>}
           </Stack>
         )}
+        {chart && <Box sx={{ mt: 2, mx: -1, height: 56 }}>{chart}</Box>}
       </CardContent>
     </Card>
   );

@@ -11,7 +11,15 @@ ombre morbide, angoli 8/12px, input ampi, font Geist.
 
 | Chiaro | Scuro |
 |---|---|
-| ![light](docs/demo-light.png) | ![dark](docs/demo-dark.png) |
+| ![Grafici in modalità chiara](docs/demo-light.png) | ![Grafici in modalità scura](docs/demo-dark.png) |
+
+| Tabelle dati | Intervallo di date |
+|---|---|
+| ![DataTable](docs/data-grid.png) | ![DateRangePicker](docs/date-range.png) |
+
+| Calendario | Componenti propri |
+|---|---|
+| ![Scheduler](docs/calendar.png) | ![Componenti propri](docs/custom-components.png) |
 
 ## Demo dei componenti
 
@@ -20,8 +28,8 @@ dal workflow `.github/workflows/demo-pages.yml`)
 
 Nella cartella `demo/` c'è una piccola app React (Vite) che mostra **tutti i componenti** con il tema:
 fondamenta (colori, tipografia, ombre), input, visualizzazione dati, feedback, superfici,
-navigazione, layout, i componenti propri della libreria, il **Theme Builder** e una pagina d'esempio
-di un negozio. Il pulsante "Personalizza" nell'header apre il builder e cambia il tema di tutta la demo.
+navigazione, layout, tabelle dati, date e orari (anche intervalli), calendario, grafici,
+i componenti propri della libreria, il **Theme Builder** e una pagina d'esempio di un negozio.
 
 ```bash
 npm install
@@ -109,7 +117,7 @@ createAppTheme({ config: { scrollbarSize: 6, scrollbarTone: 'primary' } }); // 0
 
 Per applicarle a un'area con stili diversi c'è `scrollbarStyles(theme, { size, tone }, selectors)`.
 
-## Tabelle, date e calendario
+## Tabelle, date, calendario e grafici
 
 Tre entry separate (basate su MUI X), così chi non le usa non deve installare quei pacchetti. Gli stili sono già nel tema: bordi, raggi, colori e modalità scura seguono la configurazione (anche dal Theme Builder).
 
@@ -117,6 +125,7 @@ Tre entry separate (basate su MUI X), così chi non le usa non deve installare q
 |---|---|---|
 | `@mattiavalerio/ui-kit/data-grid` | tutto `@mui/x-data-grid` + `DataTable` (italiano, paginazione 10/25/50) | `@mui/x-data-grid` |
 | `@mattiavalerio/ui-kit/date-pickers` | tutto `@mui/x-date-pickers` + `DateProvider` (dayjs in italiano) + **`DateRangePicker` / `DateRangeCalendar`** propri | `@mui/x-date-pickers dayjs` |
+| `@mattiavalerio/ui-kit/charts` | tutto `@mui/x-charts` + `ChartCard`, `chartColors` (palette verificata per daltonismo, chiaro/scuro) | `@mui/x-charts` |
 | `@mattiavalerio/ui-kit/scheduler` | tutto `@mui/x-scheduler` + `Scheduler` (italiano, 24h, settimana da lunedì) | `@mui/x-scheduler` (beta) |
 
 ```tsx
@@ -133,6 +142,19 @@ import { Scheduler } from '@mattiavalerio/ui-kit/scheduler';
 <DataTable rows={rows} columns={columns} checkboxSelection showToolbar />
 <DatePicker label="Consegna" value={date} onChange={setDate} />   {/* valori dayjs */}
 <Box sx={{ height: 700 }}><Scheduler events={events} onEventsChange={setEvents} /></Box>
+```
+
+### Grafici
+
+I colori delle serie sono nel tema (`theme.vars.palette.chart.s1` … `s8`) e cambiano da soli tra chiaro e scuro: otto tinte in ordine fisso, verificate per daltonismo. Assi e griglia sono discreti, le barre hanno gli angoli arrotondati e 2px di stacco, le aree sono trasparenti. `StatCard` accetta una prop `chart` per una sparkline.
+
+```tsx
+import { ChartCard, LineChart, SparkLineChart } from '@mattiavalerio/ui-kit/charts';
+
+<ChartCard title="Ricavi" value="€ 578k" height={320}>
+  <LineChart xAxis={[{ scaleType: 'point', data: mesi }]} series={[{ label: '2026', data: ricavi, area: true }]} grid={{ horizontal: true }} />
+</ChartCard>
+<StatCard label="Vendite" value="€ 48.290" chart={<SparkLineChart data={ricavi} area />} />
 ```
 
 ### Intervalli di date (componenti propri)

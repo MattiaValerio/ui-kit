@@ -15,6 +15,9 @@ export interface AppThemeOptions extends ThemeOptions {
   colors?: AppColors;
 }
 
+const chartPalette = (list: readonly string[]) =>
+  Object.fromEntries(list.map((c, i) => [`s${i + 1}`, c])) as Record<'s1' | 's2' | 's3' | 's4' | 's5' | 's6' | 's7' | 's8', string>;
+
 function buildThemeOptions(cfg: ThemeConfig, colorOverrides: AppColors = {}, cssVariables: ThemeOptions['cssVariables'] = { colorSchemeSelector: 'class' }): ThemeOptions {
   const light: Record<string, PaletteColorOptions> = {};
   const dark: Record<string, PaletteColorOptions> = {};
@@ -33,14 +36,14 @@ function buildThemeOptions(cfg: ThemeConfig, colorOverrides: AppColors = {}, css
     colorSchemes: {
       light: {
         palette: {
-          ...light, grey: tokens.gray, background: tokens.light.background, text: tokens.light.text, divider: tokens.light.divider,
+          ...light, chart: chartPalette(tokens.chart.light), grey: tokens.gray, background: tokens.light.background, text: tokens.light.text, divider: tokens.light.divider,
           // Colori usati dal DataGrid di MUI X (intestazione leggermente grigia come nel riferimento)
           DataGrid: { bg: tokens.light.background.paper, headerBg: tokens.gray[50], pinnedBg: tokens.light.background.paper },
         } as ThemeOptions['palette'],
       },
       dark: {
         palette: {
-          ...dark, grey: tokens.darkGray, background: tokens.dark.background, text: tokens.dark.text, divider: tokens.dark.divider,
+          ...dark, chart: chartPalette(tokens.chart.dark), grey: tokens.darkGray, background: tokens.dark.background, text: tokens.dark.text, divider: tokens.dark.divider,
           DataGrid: { bg: tokens.dark.background.paper, headerBg: '#1F1F1F', pinnedBg: tokens.dark.background.paper },
         } as ThemeOptions['palette'],
       },
@@ -75,7 +78,16 @@ function buildThemeOptions(cfg: ThemeConfig, colorOverrides: AppColors = {}, css
  *   createAppTheme({ typography: { h1: { fontSize: '4rem' } } })            // qualsiasi opzione MUI
  */
 export function createAppTheme({ config, colors, cssVariables, ...overrides }: AppThemeOptions = {}) {
-  return createTheme(buildThemeOptions(resolveThemeConfig(config), colors, cssVariables), overrides);
+  const theme = createTheme(buildThemeOptions(resolveThemeConfig(config), colors, cssVariables), overrides);
+  // Grafici: i colori delle serie sono variabili CSS, così cambiano da soli tra chiaro e scuro
+  // (e nell'anteprima del Theme Builder usano il prefisso dell'anteprima).
+  const series = Object.values(theme.vars.palette.chart);
+  const components = theme.components as Record<string, { defaultProps?: object; styleOverrides?: object }>;
+  components.MuiChartsDataProvider = {
+    ...components.MuiChartsDataProvider,
+    defaultProps: { colors: series, ...components.MuiChartsDataProvider?.defaultProps },
+  };
+  return theme;
 }
 
 export const baseThemeOptions: ThemeOptions = buildThemeOptions(resolveThemeConfig());

@@ -17,6 +17,12 @@ declare module '@mui/material/styles' {
   }
   interface PaletteOptions {
     neutral?: PaletteOptions['primary'];
+    chart?: ChartPalette;
+  }
+  /** Colori delle serie dei grafici (s1 … s8), diversi per chiaro e scuro */
+  interface ChartPalette { s1: string; s2: string; s3: string; s4: string; s5: string; s6: string; s7: string; s8: string }
+  interface Palette {
+    chart: ChartPalette;
   }
 }
 

@@ -98,6 +98,15 @@ export const tokens = {
     header: '0px 1px 3px rgba(125, 135, 156, 0.05), 0px 1px 2px rgba(125, 135, 156, 0.05)',
   },
   spacing: 8,
+  /**
+   * Colori delle serie nei grafici, in ordine fisso (mai a rotazione).
+   * Ordine verificato per daltonismo (deutan/protan/tritan) su sfondo bianco e #171717.
+   * In chiaro alcuni hanno contrasto < 3:1: i grafici mostrano sempre legenda e tooltip.
+   */
+  chart: {
+    light: ['#257DE0', '#F47230', '#00B894', '#F2A600', '#EE7FAC', '#008A17', '#6A4CE2', '#EC4647'],
+    dark: ['#338CED', '#E76624', '#00A888', '#D28E05', '#E24D8B', '#0AAC23', '#9887EF', '#EB6263'],
+  },
 } as const;
 
 export type Tokens = typeof tokens;
