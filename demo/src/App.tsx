@@ -23,7 +23,23 @@ import Surfaces from './sections/Surfaces';
 import Navigation from './sections/Navigation';
 import Layout from './sections/Layout';
 import Custom from './sections/Custom';
-import Example from './sections/Example';
+import { ShowroomFrame } from './showroom/ShowroomFrame';
+import ShowDashboard from './showroom/Dashboard';
+import ShowEcommerce from './showroom/Ecommerce';
+import ShowLanding from './showroom/Landing';
+import ShowProfile from './showroom/Profile';
+import ShowAuth from './showroom/Auth';
+import ShowCart from './showroom/Cart';
+import ShowCheckout from './showroom/Checkout';
+import DashIcon from '@mui/icons-material/SpaceDashboardOutlined';
+import RocketIcon from '@mui/icons-material/RocketLaunchOutlined';
+import PersonIcon from '@mui/icons-material/PersonOutlined';
+import LoginIcon from '@mui/icons-material/LoginOutlined';
+import CartIcon from '@mui/icons-material/ShoppingCartOutlined';
+import PayIcon from '@mui/icons-material/CreditCardOutlined';
+
+/** Scenario dello showroom dentro la cornice con scelta del tema */
+const framed = (C: ComponentType) => function Framed() { return <ShowroomFrame><C /></ShowroomFrame>; };
 import DataGridSection from './sections/DataGridSection';
 import DatePickersSection from './sections/DatePickersSection';
 import SchedulerSection from './sections/SchedulerSection';
@@ -61,7 +77,18 @@ const groups: { title: string; pages: Page[] }[] = [
     pages: [
       { id: 'custom', label: 'Componenti propri', icon: StarIcon, Component: Custom },
       { id: 'theme-builder', label: 'Theme builder', icon: BrushIcon, Component: ThemeBuilderPage },
-      { id: 'esempio', label: 'Esempio negozio', icon: StoreIcon, Component: Example },
+    ],
+  },
+  {
+    title: 'Showroom',
+    pages: [
+      { id: 'showroom-dashboard', label: 'Dashboard', icon: DashIcon, Component: framed(ShowDashboard) },
+      { id: 'showroom-ecommerce', label: 'E-commerce', icon: StoreIcon, Component: framed(ShowEcommerce) },
+      { id: 'showroom-landing', label: 'Landing page', icon: RocketIcon, Component: framed(ShowLanding) },
+      { id: 'showroom-profilo', label: 'Profilo', icon: PersonIcon, Component: framed(ShowProfile) },
+      { id: 'showroom-accesso', label: 'Login e registrazione', icon: LoginIcon, Component: framed(ShowAuth) },
+      { id: 'showroom-carrello', label: 'Carrello', icon: CartIcon, Component: framed(ShowCart) },
+      { id: 'showroom-checkout', label: 'Checkout', icon: PayIcon, Component: framed(ShowCheckout) },
     ],
   },
 ];
@@ -124,7 +151,7 @@ export default function App() {
             <ColorModeToggle />
           </Toolbar>
         </AppBar>
-        <Box component="main" sx={{ p: { xs: 2, md: 4 }, maxWidth: page.id === 'theme-builder' ? 'none' : 1280, mx: 'auto' }}>
+        <Box component="main" sx={{ p: { xs: 2, md: 4 }, maxWidth: page.id === 'theme-builder' || page.id.startsWith('showroom') ? 'none' : 1280, mx: 'auto' }}>
           <Component />
         </Box>
       </Box>

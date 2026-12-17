@@ -21,6 +21,18 @@ ombre morbide, angoli 8/12px, input ampi, font Geist.
 |---|---|
 | ![Scheduler](docs/calendar.png) | ![Componenti propri](docs/custom-components.png) |
 
+## Showroom
+
+Pagine complete costruite solo con i componenti della libreria, con scelta del tema (Bazaar, Indigo, Emerald, Sunset, Minimal) e della modalità chiaro/scuro: **dashboard**, **e-commerce** (filtri, ricerca, ordinamento), **landing page**, **profilo**, **login e registrazione**, **carrello** (codice sconto `BENVENUTO10`) e **checkout** in 4 passaggi. Carrello e checkout condividono lo stato: si può fare un ordine completo (simulato).
+
+| Dashboard · Bazaar | Landing · Emerald scuro |
+|---|---|
+| ![Dashboard](docs/showroom-dashboard.png) | ![Landing page](docs/showroom-landing.png) |
+
+| E-commerce · Indigo | Login · Indigo scuro |
+|---|---|
+| ![E-commerce](docs/showroom-ecommerce.png) | ![Login](docs/showroom-login.png) |
+
 ## Demo dei componenti
 
 **Online:** https://mattiavalerio.github.io/ui-kit/ (aggiornata automaticamente a ogni push su `main`
@@ -29,7 +41,7 @@ dal workflow `.github/workflows/demo-pages.yml`)
 Nella cartella `demo/` c'è una piccola app React (Vite) che mostra **tutti i componenti** con il tema:
 fondamenta (colori, tipografia, ombre), input, visualizzazione dati, feedback, superfici,
 navigazione, layout, tabelle dati, date e orari (anche intervalli), calendario, grafici,
-i componenti propri della libreria, il **Theme Builder** e una pagina d'esempio di un negozio.
+i componenti propri della libreria, il **Theme Builder** e lo **showroom** di pagine complete.
 
 ```bash
 npm install
