@@ -6,9 +6,9 @@ import {
 import PaymentsIcon from '@mui/icons-material/PaymentsOutlined';
 import ShoppingBagIcon from '@mui/icons-material/ShoppingBagOutlined';
 import PeopleIcon from '@mui/icons-material/PeopleOutlined';
-import { Demo, Section } from '../Demo';
+import { Demo, Section, useIsPreview } from '../Demo';
 
-const Code = ({ children }: { children: string }) => <CodeBlock code={children} title="tsx" lineNumbers={false} sx={{ mt: 2 }} />;
+const Code = ({ children }: { children: string }) => useIsPreview() ? null : <CodeBlock code={children} title="tsx" lineNumbers={false} sx={{ mt: 2 }} />;
 const Img = ({ hue }: { hue: number }) => <Box sx={{ width: 1, height: 1, bgcolor: `hsl(${hue} 40% 90%)` }} />;
 
 export default function Custom() {

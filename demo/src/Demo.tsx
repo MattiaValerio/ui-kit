@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
 import { Box, Card, CardContent, Grid, Typography, PageHeader } from '@mattiavalerio/ui-kit';
 
 /** Intestazione di una pagina della demo */
@@ -26,3 +26,7 @@ export function Demo({ title, children, full = false }: { title: string; childre
     </Grid>
   );
 }
+
+/** true dentro l'anteprima del Theme Builder: lì si mostrano solo i componenti, senza codice */
+export const PreviewContext = createContext(false);
+export const useIsPreview = () => useContext(PreviewContext);

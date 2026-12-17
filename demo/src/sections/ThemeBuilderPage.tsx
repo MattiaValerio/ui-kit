@@ -8,6 +8,7 @@ import Surfaces from './Surfaces';
 import Navigation from './Navigation';
 import Layout from './Layout';
 import Custom from './Custom';
+import { PreviewContext } from '../Demo';
 
 /**
  * Il builder modifica SOLO l'anteprima a destra (ThemePreview): il resto della demo mantiene il suo tema.
@@ -24,6 +25,7 @@ export default function ThemeBuilderPage() {
         </CardContent>
       </Card>
       <ThemePreview config={builder.config} mode={mode} sx={{ flex: 1, minWidth: 0, borderRadius: 3, border: 1, borderColor: 'divider', overflow: 'hidden' }}>
+        <PreviewContext.Provider value>
         <Box sx={{ p: { xs: 2, md: 4 }, '& > * + *': { mt: 6 } }}>
           <Custom />
           <Inputs />
@@ -34,6 +36,7 @@ export default function ThemeBuilderPage() {
           <Layout />
           <Foundations />
         </Box>
+        </PreviewContext.Provider>
       </ThemePreview>
     </Stack>
   );
