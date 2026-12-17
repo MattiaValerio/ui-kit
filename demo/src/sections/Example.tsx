@@ -1,32 +1,14 @@
 import {
-  Box, Button, Card, CardContent, Checkbox, Chip, Divider, FormControlLabel, Grid, MenuItem, PageHeader, Rating, Stack,
+  Box, Button, Card, CardContent, Checkbox, Divider, FormControlLabel, Grid, MenuItem, PageHeader, ProductCard, Stack,
   Step, StepLabel, Stepper, TextField, Typography,
 } from '@tuo-scope/ui';
 
 const products = [
-  { name: 'Smart Watch Black', price: 187, old: 250, off: '25% off', hue: 220 },
-  { name: 'Wireless Headphones', price: 120, old: 140, off: '15% off', hue: 340 },
-  { name: 'Running Sneakers', price: 89, old: 0, off: '', hue: 150 },
-  { name: 'Leather Backpack', price: 210, old: 260, off: '20% off', hue: 30 },
+  { name: 'Smart Watch Black', price: 187, old: 250, hue: 220 },
+  { name: 'Wireless Headphones', price: 120, old: 140, hue: 340 },
+  { name: 'Running Sneakers', price: 89, old: 0, hue: 150 },
+  { name: 'Leather Backpack', price: 210, old: 260, hue: 30 },
 ];
-
-function ProductCard({ p }: { p: (typeof products)[number] }) {
-  return (
-    <Card sx={{ height: '100%' }}>
-      <Box sx={{ position: 'relative', aspectRatio: '1', m: 1, borderRadius: 2, bgcolor: `hsl(${p.hue} 40% 92%)` }}>
-        {p.off && <Chip size="small" label={p.off} color="error" sx={{ position: 'absolute', top: 10, left: 10 }} />}
-      </Box>
-      <CardContent sx={{ pt: 1.5 }}>
-        <Typography variant="subtitle2">{p.name}</Typography>
-        <Rating size="small" value={4} readOnly sx={{ my: 0.5 }} />
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-          <Typography variant="subtitle1" color="error" sx={{ fontWeight: 600 }}>€{p.price.toFixed(2)}</Typography>
-          {p.old > 0 && <Typography variant="body2" color="text.disabled" sx={{ textDecoration: 'line-through' }}>€{p.old.toFixed(2)}</Typography>}
-        </Stack>
-      </CardContent>
-    </Card>
-  );
-}
 
 export default function Example() {
   return (
@@ -37,7 +19,12 @@ export default function Example() {
         actions={<><Button variant="outlined">Vedi tutti</Button><Button variant="contained">Shop now</Button></>}
       />
       <Grid container spacing={3}>
-        {products.map((p) => <Grid key={p.name} size={{ xs: 12, sm: 6, lg: 3 }}><ProductCard p={p} /></Grid>)}
+        {products.map((p) => (
+          <Grid key={p.name} size={{ xs: 12, sm: 6, lg: 3 }}>
+            <ProductCard title={p.name} price={p.price} originalPrice={p.old || undefined} rating={4}
+              image={<Box sx={{ width: 1, height: 1, bgcolor: `hsl(${p.hue} 40% 92%)` }} />} onAddToCart={() => {}} onFavorite={() => {}} />
+          </Grid>
+        ))}
       </Grid>
 
       <Stepper activeStep={1} sx={{ my: 5 }}>

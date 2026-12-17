@@ -18,7 +18,8 @@ dal workflow `.github/workflows/demo-pages.yml`)
 
 Nella cartella `demo/` c'è una piccola app React (Vite) che mostra **tutti i componenti** con il tema:
 fondamenta (colori, tipografia, ombre), input, visualizzazione dati, feedback, superfici,
-navigazione, layout, i componenti propri della libreria e una pagina d'esempio di un negozio.
+navigazione, layout, i componenti propri della libreria, il **Theme Builder** e una pagina d'esempio
+di un negozio. Il pulsante "Personalizza" nell'header apre il builder e cambia il tema di tutta la demo.
 
 ```bash
 npm install
@@ -35,7 +36,8 @@ la fa puntare ai sorgenti in `src/`, così non serve ricompilare la libreria.
 - **Modalità chiara/scura** con CSS variables (nessun flash al caricamento), segue il sistema operativo
 - **Tutti i componenti MUI** riesportati: `import { Button, Card, TextField } from '@tuo-scope/ui'`
 - **Estensioni del tema** tipizzate: variante `variant="soft"` per Button, colore `color="neutral"`
-- **Componenti propri**: `UIProvider`, `ColorModeToggle`, `PageHeader`
+- **Componenti propri** (vedi sotto) e un **Theme Builder** da integrare in ogni applicazione
+- **Modalità scura** nero + grigi neutri (nessuna sfumatura blu)
 - Build ESM + CJS + tipi TypeScript (tsup); React/MUI/Emotion restano _peer dependencies_
 
 ## Uso in un progetto
@@ -61,6 +63,65 @@ import { Button, Card, CardContent, TextField, PageHeader, ColorModeToggle } fro
 <PageHeader title="Clienti" actions={<Button variant="soft">Esporta</Button>} />
 ```
 
+## Componenti propri
+
+| Componente | A cosa serve |
+|---|---|
+| `UIProvider` | Tema + reset CSS, da mettere una volta nella root |
+| `PageHeader` | Titolo pagina con sottotitolo e azioni a destra |
+| `SectionCard` | Card con intestazione, azione, contenuto e footer (form, pagine admin) |
+| `StatCard` | KPI per dashboard: valore, variazione %, icona |
+| `ProductCard` | Card prodotto: immagine, sconto calcolato, rating, prezzo, carrello, preferiti |
+| `PriceTag` | Prezzo formattato (`Intl`) con prezzo originale barrato |
+| `QuantitySelector` | Selettore quantità − n + con min/max |
+| `SearchField` | Ricerca con icona, pulsante svuota e `onSearch` con debounce |
+| `StatusChip` | Chip di stato già mappati (`pending`, `delivered`, `cancelled`, …) e personalizzabili |
+| `EmptyState` | Stato vuoto con icona, testo e azione |
+| `ConfirmDialog` | Dialog di conferma; `onConfirm` può essere asincrona (mostra il caricamento) |
+| `ColorModeToggle` | Pulsante chiaro/scuro |
+
+Più la variante `variant="soft"` per i bottoni e il colore `color="neutral"`.
+
+## Theme Builder
+
+![Theme builder](docs/theme-builder.png)
+
+Il tema è generato da una configurazione JSON (`ThemeConfig`): colori, raggi, font, dimensione del
+testo, spaziatura, stile delle ombre, maiuscole dei bottoni. Il Theme Builder la modifica dal vivo,
+la salva nel browser e la esporta come codice o JSON.
+
+**Integrarlo in un'applicazione** (es. per scegliere il tema di un cliente o per sperimentare):
+
+```tsx
+import { UIProvider, ThemeBuilderDrawer, useThemeBuilder, Button } from '@tuo-scope/ui';
+
+function Root() {
+  const builder = useThemeBuilder({ storageKey: 'mia-app-theme' }); // salvato in localStorage
+  const [open, setOpen] = useState(false);
+  return (
+    <UIProvider theme={builder.theme}>
+      <App />
+      <Button onClick={() => setOpen(true)}>Personalizza</Button>
+      <ThemeBuilderDrawer open={open} onClose={() => setOpen(false)} {...builder.builderProps} />
+    </UIProvider>
+  );
+}
+```
+
+`<ThemeBuilder />` è lo stesso pannello senza cassetto, da mettere in una pagina impostazioni.
+
+**Fissare un tema in un progetto**: nel builder premi "Copia codice" e incollalo:
+
+```tsx
+const theme = createAppTheme({
+  config: { colors: { primary: '#059669' }, borderRadius: 999, cardRadius: 20 },
+});
+<UIProvider theme={theme}>…</UIProvider>
+```
+
+Preset inclusi: Bazaar (default), Indigo, Emerald, Sunset, Minimal (`themePresets`).
+I font proposti vanno caricati dall'applicazione (es. `@fontsource-variable/inter`).
+
 ### Personalizzare il tema per un singolo progetto
 
 ```tsx
@@ -80,7 +141,8 @@ const theme = createAppTheme({
 
 | Cosa | Dove |
 |---|---|
-| Colori, font, raggio, spaziatura | `src/theme/tokens.ts` |
+| Colori, font, raggio, spaziatura di default | `src/theme/tokens.ts` |
+| Opzioni configurabili dal Theme Builder | `src/theme/config.ts` |
 | Stile di default dei componenti MUI | `src/theme/components.ts` |
 | Nuove varianti/colori (tipi TS) | `src/theme/augmentation.ts` |
 | Componenti propri | `src/components/` + export in `src/index.ts` |
@@ -99,6 +161,7 @@ src/            la libreria (è ciò che viene pubblicato)
   theme/        tokens, override dei componenti, creazione del tema
   provider/     UIProvider
   components/   componenti propri
+  theme-builder/ ThemeBuilder, ThemeBuilderDrawer, useThemeBuilder, preset
 demo/           app React di dimostrazione (non pubblicata)
 ```
 

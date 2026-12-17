@@ -1,6 +1,6 @@
 {
   "name": "@tuo-scope/ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Libreria UI personale basata su Material UI con tema custom",
   "license": "MIT",
   "type": "module",

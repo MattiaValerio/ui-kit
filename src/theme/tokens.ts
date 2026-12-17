@@ -22,8 +22,27 @@ const gray = {
   A700: '#374151',
 } as const;
 
+/** Grigi neutri (senza sfumatura blu) per la modalità scura: nero + grigi */
+const darkGray = {
+  50: '#FAFAFA',
+  100: '#F5F5F5',
+  200: '#E5E5E5',
+  300: '#D4D4D4',
+  400: '#A3A3A3',
+  500: '#737373',
+  600: '#525252',
+  700: '#404040',
+  800: '#262626',
+  900: '#171717',
+  A100: '#F5F5F5',
+  A200: '#FAFAFA',
+  A400: '#A3A3A3',
+  A700: '#404040',
+} as const;
+
 export const tokens = {
   gray,
+  darkGray,
   colors: {
     /** Inchiostro: bottoni principali, chip, badge */
     primary: { light: '#374151', main: '#111827', dark: '#030712', contrastText: '#FFFFFF' },
@@ -39,10 +58,10 @@ export const tokens = {
   },
   /** In dark mode l'inchiostro si inverte: bottoni chiari su sfondo scuro */
   darkColors: {
-    primary: { light: '#FFFFFF', main: '#F3F4F6', dark: '#D1D5DB', contrastText: '#111827' },
-    secondary: { light: '#8FB4E3', main: '#5B8BC7', dark: '#2E5A8C', contrastText: '#0B0F19' },
-    error: { light: '#F8A1B0', main: '#F07489', dark: '#E94560', contrastText: '#0B0F19' },
-    neutral: { light: gray[300], main: gray[400], dark: gray[500], contrastText: '#0B0F19' },
+    primary: { light: '#FFFFFF', main: '#FAFAFA', dark: darkGray[300], contrastText: '#0A0A0A' },
+    secondary: { light: '#8FB4E3', main: '#5B8BC7', dark: '#2E5A8C', contrastText: '#0A0A0A' },
+    error: { light: '#F8A1B0', main: '#F07489', dark: '#E94560', contrastText: '#0A0A0A' },
+    neutral: { light: darkGray[300], main: darkGray[400], dark: darkGray[500], contrastText: '#0A0A0A' },
   },
   light: {
     background: { default: '#FFFFFF', paper: '#FFFFFF' },
@@ -53,11 +72,12 @@ export const tokens = {
     subtle: gray.A100,
   },
   dark: {
-    background: { default: '#0B0F19', paper: '#121826' },
-    text: { primary: '#F3F4F6', secondary: gray[400], disabled: gray[600] },
-    divider: 'rgba(255, 255, 255, 0.08)',
-    inputBorder: gray[700],
-    inputBorderHover: gray[500],
+    /** Nero per lo sfondo, grigio per card e pannelli: contrasto senza blu */
+    background: { default: '#0A0A0A', paper: darkGray[900] },
+    text: { primary: darkGray[50], secondary: darkGray[400], disabled: darkGray[600] },
+    divider: 'rgba(255, 255, 255, 0.10)',
+    inputBorder: darkGray[700],
+    inputBorderHover: darkGray[500],
     subtle: 'rgba(255, 255, 255, 0.05)',
   },
   typography: {

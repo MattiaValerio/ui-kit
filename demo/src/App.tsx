@@ -1,8 +1,11 @@
-import { useEffect, useState, type ComponentType } from 'react';
+import { createContext, useContext, useEffect, useState, type ComponentType } from 'react';
 import {
-  AppBar, Box, ColorModeToggle, Drawer, IconButton, List, ListItemButton, ListItemIcon, ListItemText, ListSubheader,
-  Toolbar, Typography, Chip, useMediaQuery, useTheme,
+  AppBar, Box, Button, ColorModeToggle, Drawer, IconButton, List, ListItemButton, ListItemIcon, ListItemText, ListSubheader,
+  Toolbar, Typography, Chip, ThemeBuilderDrawer, useMediaQuery, useTheme, type useThemeBuilder,
 } from '@tuo-scope/ui';
+import TuneIcon from '@mui/icons-material/Tune';
+import BrushIcon from '@mui/icons-material/BrushOutlined';
+import ThemeBuilderPage from './sections/ThemeBuilderPage';
 import MenuIcon from '@mui/icons-material/Menu';
 import PaletteIcon from '@mui/icons-material/PaletteOutlined';
 import InputIcon from '@mui/icons-material/SmartButtonOutlined';
@@ -41,6 +44,7 @@ const groups: { title: string; pages: Page[] }[] = [
     title: 'Libreria',
     pages: [
       { id: 'custom', label: 'Componenti propri', icon: StarIcon, Component: Custom },
+      { id: 'theme-builder', label: 'Theme builder', icon: BrushIcon, Component: ThemeBuilderPage },
       { id: 'esempio', label: 'Esempio negozio', icon: StoreIcon, Component: Example },
     ],
   },
@@ -60,7 +64,13 @@ function useHashPage() {
   return page;
 }
 
-export default function App() {
+export type Builder = ReturnType<typeof useThemeBuilder>;
+/** Stato del Theme Builder condiviso con le pagine della demo */
+export const BuilderContext = createContext<Builder | null>(null);
+export const useBuilder = () => useContext(BuilderContext)!;
+
+export default function App({ builder }: { builder: Builder }) {
+  const [builderOpen, setBuilderOpen] = useState(false);
   const theme = useTheme();
   const desktop = useMediaQuery(theme.breakpoints.up('md'));
   const [open, setOpen] = useState(false);
@@ -101,12 +111,19 @@ export default function App() {
           <Toolbar sx={{ gap: 1 }}>
             {!desktop && <IconButton edge="start" aria-label="Apri menu" onClick={() => setOpen(true)}><MenuIcon /></IconButton>}
             <Typography variant="subtitle1" sx={{ flexGrow: 1, fontWeight: 600 }}>{page.label}</Typography>
+            <Button variant="soft" size="small" startIcon={<TuneIcon />} onClick={() => setBuilderOpen(true)}
+              sx={{ display: page.id === 'theme-builder' ? 'none' : undefined }}>
+              Personalizza
+            </Button>
             <ColorModeToggle />
           </Toolbar>
         </AppBar>
         <Box component="main" sx={{ p: { xs: 2, md: 4 }, maxWidth: 1280, mx: 'auto' }}>
-          <Component />
+          <BuilderContext.Provider value={builder}>
+            <Component />
+          </BuilderContext.Provider>
         </Box>
+        <ThemeBuilderDrawer open={builderOpen} onClose={() => setBuilderOpen(false)} {...builder.builderProps} />
       </Box>
     </Box>
   );
