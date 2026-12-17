@@ -2,6 +2,7 @@ import { createTheme, type PaletteColorOptions, type ThemeOptions } from '@mui/m
 import './augmentation';
 import { tokens } from './tokens';
 import { buildComponents } from './components';
+import { buildXComponents } from './xComponents';
 import { darkPaletteColor, lightPaletteColor, resolveThemeConfig, type ColorKey, type ThemeConfig, type ThemeConfigInput } from './config';
 
 /** Colori sovrascrivibili per progetto: basta una stringa ('#00AA77') o un oggetto { main, light, dark, contrastText }. */
@@ -30,8 +31,19 @@ function buildThemeOptions(cfg: ThemeConfig, colorOverrides: AppColors = {}, css
   return {
     cssVariables,
     colorSchemes: {
-      light: { palette: { ...light, grey: tokens.gray, background: tokens.light.background, text: tokens.light.text, divider: tokens.light.divider } },
-      dark: { palette: { ...dark, grey: tokens.darkGray, background: tokens.dark.background, text: tokens.dark.text, divider: tokens.dark.divider } },
+      light: {
+        palette: {
+          ...light, grey: tokens.gray, background: tokens.light.background, text: tokens.light.text, divider: tokens.light.divider,
+          // Colori usati dal DataGrid di MUI X (intestazione leggermente grigia come nel riferimento)
+          DataGrid: { bg: tokens.light.background.paper, headerBg: tokens.gray[50], pinnedBg: tokens.light.background.paper },
+        } as ThemeOptions['palette'],
+      },
+      dark: {
+        palette: {
+          ...dark, grey: tokens.darkGray, background: tokens.dark.background, text: tokens.dark.text, divider: tokens.dark.divider,
+          DataGrid: { bg: tokens.dark.background.paper, headerBg: '#1F1F1F', pinnedBg: tokens.dark.background.paper },
+        } as ThemeOptions['palette'],
+      },
     },
     // Il valore base resta contenuto: sx={{ borderRadius: 2 }} lo moltiplica. La "pillola" (999) vale solo per bottoni/input.
     shape: { borderRadius: Math.min(cfg.borderRadius, 16) },
@@ -51,7 +63,8 @@ function buildThemeOptions(cfg: ThemeConfig, colorOverrides: AppColors = {}, css
       body2: { fontSize: rem(cfg.fontSize - 1) },
       button: { fontWeight: 500, textTransform: cfg.buttonTextTransform },
     },
-    components: buildComponents(cfg),
+    // Componenti standard + MUI X (DataGrid, Pickers, Scheduler: usati solo se installati)
+    components: { ...(buildXComponents(cfg) as ThemeOptions['components']), ...buildComponents(cfg) },
   };
 }
 

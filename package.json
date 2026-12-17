@@ -36,6 +36,36 @@
         "types": "./dist/index.d.cts",
         "default": "./dist/index.cjs"
       }
+    },
+    "./data-grid": {
+      "import": {
+        "types": "./dist/data-grid.d.ts",
+        "default": "./dist/data-grid.js"
+      },
+      "require": {
+        "types": "./dist/data-grid.d.cts",
+        "default": "./dist/data-grid.cjs"
+      }
+    },
+    "./date-pickers": {
+      "import": {
+        "types": "./dist/date-pickers.d.ts",
+        "default": "./dist/date-pickers.js"
+      },
+      "require": {
+        "types": "./dist/date-pickers.d.cts",
+        "default": "./dist/date-pickers.cjs"
+      }
+    },
+    "./scheduler": {
+      "import": {
+        "types": "./dist/scheduler.d.ts",
+        "default": "./dist/scheduler.js"
+      },
+      "require": {
+        "types": "./dist/scheduler.d.cts",
+        "default": "./dist/scheduler.cjs"
+      }
     }
   },
   "files": [
@@ -43,7 +73,10 @@
     "README.md",
     "LICENSE"
   ],
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/date-pickers.js",
+    "./dist/date-pickers.cjs"
+  ],
   "engines": {
     "node": ">=18"
   },
@@ -67,10 +100,26 @@
     "@mui/icons-material": "^9.0.0",
     "@mui/material": "^9.0.0",
     "react": "^18.0.0 || ^19.0.0",
-    "react-dom": "^18.0.0 || ^19.0.0"
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "@mui/x-data-grid": "^9.0.0",
+    "@mui/x-date-pickers": "^9.0.0",
+    "@mui/x-scheduler": ">=9.0.0-beta.17 <10.0.0",
+    "dayjs": "^1.11.0"
   },
   "peerDependenciesMeta": {
     "@mui/icons-material": {
+      "optional": true
+    },
+    "@mui/x-data-grid": {
+      "optional": true
+    },
+    "@mui/x-date-pickers": {
+      "optional": true
+    },
+    "@mui/x-scheduler": {
+      "optional": true
+    },
+    "dayjs": {
       "optional": true
     }
   },
@@ -80,13 +129,30 @@
     "@fontsource-variable/geist": "^5.3.1",
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.6.0",
+    "@mui/x-data-grid": "^9.19.0",
+    "@mui/x-date-pickers": "^9.19.0",
+    "@mui/x-scheduler": "^9.0.0-beta.17",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "dayjs": "^1.11.23",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tsup": "^9.0.0",
     "typescript": "^6.0.3",
     "vite": "^8.4.4"
+  },
+  "typesVersions": {
+    "*": {
+      "data-grid": [
+        "./dist/data-grid.d.ts"
+      ],
+      "date-pickers": [
+        "./dist/date-pickers.d.ts"
+      ],
+      "scheduler": [
+        "./dist/scheduler.d.ts"
+      ]
+    }
   }
 }

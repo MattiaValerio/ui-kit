@@ -17,6 +17,9 @@
     "paths": {
       "@mattiavalerio/ui-kit": [
         "./src/index.ts"
+      ],
+      "@mattiavalerio/ui-kit/*": [
+        "./src/x/*"
       ]
     }
   },

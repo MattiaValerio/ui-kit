@@ -8,6 +8,9 @@ import Surfaces from './Surfaces';
 import Navigation from './Navigation';
 import Layout from './Layout';
 import Custom from './Custom';
+import DataGridSection from './DataGridSection';
+import DatePickersSection from './DatePickersSection';
+import SchedulerSection from './SchedulerSection';
 import { PreviewContext } from '../Demo';
 
 /**
@@ -34,6 +37,9 @@ export default function ThemeBuilderPage() {
           <Surfaces />
           <Navigation />
           <Layout />
+          <DataGridSection />
+          <DatePickersSection />
+          <SchedulerSection />
           <Foundations />
         </Box>
         </PreviewContext.Provider>

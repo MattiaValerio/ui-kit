@@ -109,6 +109,34 @@ createAppTheme({ config: { scrollbarSize: 6, scrollbarTone: 'primary' } }); // 0
 
 Per applicarle a un'area con stili diversi c'è `scrollbarStyles(theme, { size, tone }, selectors)`.
 
+## MUI X: tabelle, date e calendario
+
+Tre entry separate, così chi non le usa non deve installare i pacchetti MUI X. Gli stili sono già nel tema: bordi, raggi, colori e modalità scura seguono la configurazione (anche dal Theme Builder).
+
+| Import | Contenuto | Da installare |
+|---|---|---|
+| `@mattiavalerio/ui-kit/data-grid` | tutto `@mui/x-data-grid` + `DataTable` (italiano, paginazione 10/25/50) | `@mui/x-data-grid` |
+| `@mattiavalerio/ui-kit/date-pickers` | tutto `@mui/x-date-pickers` + `DateProvider` (dayjs in italiano) | `@mui/x-date-pickers dayjs` |
+| `@mattiavalerio/ui-kit/scheduler` | tutto `@mui/x-scheduler` + `Scheduler` (italiano, 24h, settimana da lunedì) | `@mui/x-scheduler` (beta) |
+
+```tsx
+import { DateProvider, DatePicker } from '@mattiavalerio/ui-kit/date-pickers';
+import { DataTable, type GridColDef } from '@mattiavalerio/ui-kit/data-grid';
+import { Scheduler } from '@mattiavalerio/ui-kit/scheduler';
+
+<UIProvider>
+  <DateProvider>          {/* una volta sola, serve ai picker */}
+    <App />
+  </DateProvider>
+</UIProvider>
+
+<DataTable rows={rows} columns={columns} checkboxSelection showToolbar />
+<DatePicker label="Consegna" value={date} onChange={setDate} />   {/* valori dayjs */}
+<Box sx={{ height: 700 }}><Scheduler events={events} onEventsChange={setEvents} /></Box>
+```
+
+Note: le funzioni a pagamento di MUI X (DataGrid Pro/Premium, DateRangePicker, eventi ricorrenti dello Scheduler) non sono incluse. Lo Scheduler è ancora in beta e la sua API può cambiare.
+
 ## Theme Builder
 
 ![Theme builder](docs/theme-builder.png)

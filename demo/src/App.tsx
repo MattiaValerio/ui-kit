@@ -24,6 +24,12 @@ import Navigation from './sections/Navigation';
 import Layout from './sections/Layout';
 import Custom from './sections/Custom';
 import Example from './sections/Example';
+import DataGridSection from './sections/DataGridSection';
+import DatePickersSection from './sections/DatePickersSection';
+import SchedulerSection from './sections/SchedulerSection';
+import DataGridIcon from '@mui/icons-material/DatasetOutlined';
+import EventIcon from '@mui/icons-material/EventOutlined';
+import CalendarIcon from '@mui/icons-material/CalendarMonthOutlined';
 
 type Page = { id: string; label: string; icon: ComponentType; Component: ComponentType };
 const groups: { title: string; pages: Page[] }[] = [
@@ -37,6 +43,14 @@ const groups: { title: string; pages: Page[] }[] = [
       { id: 'superfici', label: 'Superfici', icon: LayersIcon, Component: Surfaces },
       { id: 'navigazione', label: 'Navigazione', icon: NavIcon, Component: Navigation },
       { id: 'layout', label: 'Layout', icon: GridIcon, Component: Layout },
+    ],
+  },
+  {
+    title: 'MUI X',
+    pages: [
+      { id: 'data-grid', label: 'Tabelle dati', icon: DataGridIcon, Component: DataGridSection },
+      { id: 'date', label: 'Date e orari', icon: EventIcon, Component: DatePickersSection },
+      { id: 'calendario', label: 'Calendario', icon: CalendarIcon, Component: SchedulerSection },
     ],
   },
   {

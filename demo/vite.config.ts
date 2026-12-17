@@ -9,7 +9,10 @@ export default defineConfig({
   resolve: {
     // La demo importa '@mattiavalerio/ui-kit' come un progetto vero, ma legge i sorgenti:
     // le modifiche alla libreria si vedono subito, senza ribuild.
-    alias: { '@mattiavalerio/ui-kit': fileURLToPath(new URL('../src/index.ts', import.meta.url)) },
+    alias: [
+      { find: /^@mattiavalerio\/ui-kit\/(data-grid|date-pickers|scheduler)$/, replacement: fileURLToPath(new URL('../src/x/$1.tsx', import.meta.url)) },
+      { find: /^@mattiavalerio\/ui-kit$/, replacement: fileURLToPath(new URL('../src/index.ts', import.meta.url)) },
+    ],
   },
   build: { outDir: 'dist', emptyOutDir: true, chunkSizeWarningLimit: 1500 },
 });
