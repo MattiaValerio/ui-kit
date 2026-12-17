@@ -4,6 +4,7 @@ import { tokens } from './tokens';
 export type ColorKey = keyof typeof tokens.colors;
 export type ShadowStyle = 'soft' | 'flat' | 'elevated';
 export type ButtonTextTransform = 'capitalize' | 'none' | 'uppercase';
+export type ScrollbarTone = 'neutral' | 'primary';
 
 /**
  * Configurazione del tema serializzabile (JSON): è ciò che il Theme Builder modifica,
@@ -25,6 +26,10 @@ export interface ThemeConfig {
   /** soft = ombre morbide · flat = solo bordi · elevated = ombre marcate */
   shadowStyle: ShadowStyle;
   buttonTextTransform: ButtonTextTransform;
+  /** Spessore delle scrollbar (px): 0 = nascoste, lo scroll resta attivo */
+  scrollbarSize: number;
+  /** Colore del cursore delle scrollbar */
+  scrollbarTone: ScrollbarTone;
 }
 
 /** Configurazione parziale accettata in input: ogni campo (e ogni colore) è facoltativo */
@@ -39,6 +44,8 @@ export const defaultThemeConfig: ThemeConfig = {
   spacing: tokens.spacing,
   shadowStyle: 'soft',
   buttonTextTransform: 'capitalize',
+  scrollbarSize: 8,
+  scrollbarTone: 'neutral',
 };
 
 /** Unisce una configurazione parziale con quella di default */

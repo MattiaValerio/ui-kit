@@ -6,8 +6,9 @@ export { tokens, type Tokens } from './theme/tokens';
 export { theme, createAppTheme, baseThemeOptions, type AppThemeOptions, type AppColors } from './theme/createAppTheme';
 export {
   defaultThemeConfig, resolveThemeConfig, themeConfigToCode, themeConfigToProviderFile, PACKAGE_NAME,
-  type ThemeConfig, type ThemeConfigInput, type ColorKey, type ShadowStyle, type ButtonTextTransform,
+  type ThemeConfig, type ThemeConfigInput, type ColorKey, type ShadowStyle, type ButtonTextTransform, type ScrollbarTone,
 } from './theme/config';
+export { scrollbarStyles, type ScrollbarOptions } from './theme/scrollbar';
 export { UIProvider, type UIProviderProps } from './provider/UIProvider';
 
 // ── Componenti custom della libreria ───────────────────────────

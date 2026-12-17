@@ -88,7 +88,10 @@ export function CodeBlock({ code, title, lineNumbers = true, maxHeight = 480, ac
       <Box component="pre" sx={{
         m: 0, py: 1.5, maxHeight, overflow: 'auto', fontSize: 13, lineHeight: 1.65,
         fontFamily: '"Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace',
-        scrollbarColor: '#3a3a3a transparent', scrollbarWidth: 'thin',
+        // sfondo sempre scuro: cursore chiaro (spessore dalle scrollbar globali del tema)
+        '&::-webkit-scrollbar-thumb': { backgroundColor: 'rgba(255,255,255,0.18)' },
+        '&::-webkit-scrollbar-thumb:hover': { backgroundColor: 'rgba(255,255,255,0.32)' },
+        '@supports not selector(::-webkit-scrollbar)': { scrollbarColor: 'rgba(255,255,255,0.18) transparent', scrollbarWidth: 'thin' },
       }}>
         <Box component="code" sx={{ display: 'table', minWidth: 1 }}>
           {lines.map((line, n) => (

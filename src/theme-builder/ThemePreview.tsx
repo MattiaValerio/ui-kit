@@ -1,8 +1,10 @@
 import { useId, useMemo, useState, type ReactNode } from 'react';
 import Box, { type BoxProps } from '@mui/material/Box';
 import { ThemeProvider } from '@mui/material/styles';
+import GlobalStyles from '@mui/material/GlobalStyles';
+import { scrollbarStyles } from '../theme/scrollbar';
 import { createAppTheme } from '../theme/createAppTheme';
-import type { ThemeConfigInput } from '../theme/config';
+import { resolveThemeConfig, type ThemeConfigInput } from '../theme/config';
 
 export interface ThemePreviewProps extends Omit<BoxProps, 'children'> {
   /** Configurazione da mostrare (es. quella del Theme Builder) */
@@ -20,6 +22,7 @@ export interface ThemePreviewProps extends Omit<BoxProps, 'children'> {
 export function ThemePreview({ config, mode = 'light', children, sx, ...props }: ThemePreviewProps) {
   const scope = `tbp${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const [node, setNode] = useState<HTMLDivElement | null>(null);
+  const cfg = resolveThemeConfig(config);
 
   const theme = useMemo(
     () =>
@@ -50,6 +53,8 @@ export function ThemePreview({ config, mode = 'light', children, sx, ...props }:
           storageManager={null}
           disableTransitionOnChange
         >
+          {/* Scrollbar dell'anteprima: seguono la sua configurazione, non quella dell'app */}
+          <GlobalStyles styles={(t) => scrollbarStyles(t, { size: cfg.scrollbarSize, tone: cfg.scrollbarTone }, [`.${scope}`, `.${scope} *`])} />
           <Box sx={{ bgcolor: 'background.default', color: 'text.primary', fontFamily: 'body1.fontFamily', typography: 'body1', borderRadius: 'inherit', minHeight: 1 }}>
             {children}
           </Box>

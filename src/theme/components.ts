@@ -1,6 +1,7 @@
 import type { Components, Theme } from '@mui/material/styles';
 import { tokens } from './tokens';
 import { shadowPresets, type ThemeConfig } from './config';
+import { scrollbarStyles } from './scrollbar';
 
 type PaletteKey = 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info' | 'neutral';
 const paletteKeys: PaletteKey[] = ['primary', 'secondary', 'success', 'warning', 'error', 'info', 'neutral'];
@@ -11,9 +12,11 @@ export function buildComponents(cfg: ThemeConfig): Components<Theme> {
   const flat = cfg.shadowStyle === 'flat';
   return {
     MuiCssBaseline: {
-      styleOverrides: {
+      // Scrollbar minimal in tutta l'applicazione (spessore e colore dalla configurazione)
+      styleOverrides: (theme) => ({
         body: { WebkitFontSmoothing: 'antialiased', MozOsxFontSmoothing: 'grayscale' },
-      },
+        ...scrollbarStyles(theme, { size: cfg.scrollbarSize, tone: cfg.scrollbarTone }),
+      }),
     },
 
     // ── Bottoni ──────────────────────────────────────────────────

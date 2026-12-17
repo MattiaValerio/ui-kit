@@ -140,6 +140,17 @@ export function ThemeBuilder({ value, onChange, onReset, hideExport, mode: previ
         <Slider size="small" min={4} max={12} value={value.spacing} onChange={(_, v) => set('spacing', v as number)} valueLabelDisplay="auto" />
       </Group>
 
+      <Group title="Scrollbar">
+        <Typography variant="body2">Spessore: {value.scrollbarSize === 0 ? 'nascoste' : `${value.scrollbarSize}px`}</Typography>
+        <Slider size="small" min={0} max={14} value={value.scrollbarSize} onChange={(_, v) => set('scrollbarSize', v as number)}
+          valueLabelDisplay="auto" valueLabelFormat={(v) => (v === 0 ? 'nascoste' : `${v}px`)} />
+        <Typography variant="body2" sx={{ mb: 1 }}>Colore</Typography>
+        <ToggleButtonGroup exclusive size="small" fullWidth value={value.scrollbarTone} onChange={(_, v) => v && set('scrollbarTone', v)}>
+          <ToggleButton value="neutral">Neutro</ToggleButton>
+          <ToggleButton value="primary">Primario</ToggleButton>
+        </ToggleButtonGroup>
+      </Group>
+
       {!hideExport && (
         <Group title="Esporta">
           <Stack spacing={1}>
