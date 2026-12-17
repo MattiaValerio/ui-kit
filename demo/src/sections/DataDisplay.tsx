@@ -22,8 +22,8 @@ export default function DataDisplay() {
       <Demo title="Avatar">
         <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
           <Avatar>MR</Avatar>
-          <Avatar sx={{ bgcolor: 'secondary.main' }}>GB</Avatar>
-          <Avatar variant="rounded" sx={{ bgcolor: 'error.main' }}>LV</Avatar>
+          <Avatar color="secondary">GB</Avatar>
+          <Avatar variant="rounded" color="error">LV</Avatar>
           <AvatarGroup max={4}>
             {['A', 'B', 'C', 'D', 'E', 'F'].map((l) => <Avatar key={l}>{l}</Avatar>)}
           </AvatarGroup>

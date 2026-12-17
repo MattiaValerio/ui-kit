@@ -5,6 +5,7 @@
 import '@mui/material/styles';
 import '@mui/material/Button';
 import '@mui/material/Chip';
+import '@mui/material/Avatar';
 
 declare module '@mui/material/styles' {
   /** Il tema usa le variabili CSS (theme.vars e prop del ThemeProvider dedicate) */
@@ -32,6 +33,16 @@ declare module '@mui/material/Button' {
 declare module '@mui/material/Chip' {
   interface ChipPropsColorOverrides {
     neutral: true;
+  }
+}
+
+declare module '@mui/material/Avatar' {
+  interface AvatarOwnProps {
+    /**
+     * Colore della palette: sfondo `main` e testo `contrastText`,
+     * così le iniziali restano leggibili su qualsiasi colore (chiaro o saturo).
+     */
+    color?: 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info' | 'neutral';
   }
 }
 

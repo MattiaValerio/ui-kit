@@ -158,6 +158,16 @@ export function buildComponents(cfg: ThemeConfig): Components<Theme> {
         }),
         root: { fontWeight: 600, fontSize: '0.875rem' },
       },
+      // <Avatar color="secondary">: sfondo saturo + testo a contrasto (calcolato per ogni modalità)
+      variants: paletteKeys.map((color) => ({
+        props: { color },
+        style: ({ theme }: { theme: Theme }) => {
+          const c = (theme.vars ?? theme).palette[color];
+          const style = { backgroundColor: c.main, color: c.contrastText };
+          // ripetuto per la modalità scura, così vince sugli stili di colorDefault
+          return { ...style, ...theme.applyStyles('dark', style) };
+        },
+      })),
     },
     MuiBadge: {
       styleOverrides: { badge: { fontWeight: 500 } },

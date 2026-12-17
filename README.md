@@ -85,6 +85,10 @@ import { Button, Card, CardContent, TextField, PageHeader, ColorModeToggle } fro
 
 Più la variante `variant="soft"` per i bottoni e il colore `color="neutral"`.
 
+### Avatar colorati
+
+`<Avatar color="secondary">GB</Avatar>`: sfondo del colore della palette e testo `contrastText`. In questo modo le iniziali restano leggibili, in chiaro e in scuro, anche su colori saturi. Valori: `primary`, `secondary`, `success`, `warning`, `error`, `info`, `neutral`.
+
 ## Theme Builder
 
 ![Theme builder](docs/theme-builder.png)
