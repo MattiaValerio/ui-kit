@@ -4,6 +4,9 @@ La mia libreria UI personale basata su [Material UI](https://mui.com/material-ui
 un unico pacchetto con **tema custom** (chiaro/scuro) e **tutti i componenti standard** di MUI,
 da installare in ogni progetto.
 
+Lo stile è ispirato al template e-commerce Bazaar: colore principale quasi nero, grigi neutri,
+ombre morbide, angoli 8/12px, input ampi, font Geist.
+
 | Chiaro | Scuro |
 |---|---|
 | ![light](docs/playground-light.png) | ![dark](docs/playground-dark.png) |
@@ -71,7 +74,18 @@ npm run typecheck
 npm run build        # genera dist/
 ```
 
-Il font Inter non è incluso: caricalo nel progetto (Google Fonts o `@fontsource/inter`), altrimenti si usa Roboto/Arial.
+Il font **Geist** non è incluso nel pacchetto: installalo nel progetto, altrimenti si usa Inter/Roboto/Arial.
+
+```bash
+npm install @fontsource-variable/geist
+```
+```tsx
+import '@fontsource-variable/geist'; // una volta, in main.tsx
+```
+
+I bottoni hanno `textTransform: 'capitalize'` come il riferimento ("Shop Now"). In italiano può dare
+"Procedi Al Pagamento": se preferisci il testo così com'è, cambia `textTransform` in `'none'`
+in `src/theme/components.ts` (MuiButton → root) e in `createAppTheme.ts` (typography.button).
 
 ## Pubblicazione
 

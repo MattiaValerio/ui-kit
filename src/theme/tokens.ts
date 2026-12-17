@@ -1,39 +1,81 @@
 /**
  * Design tokens: l'UNICO file da modificare per cambiare l'identità visiva.
- * Colori, font, raggi e spaziature vengono letti da qui da tutto il tema.
+ * Stile ispirato al template "Bazaar" (e-commerce): inchiostro quasi nero come colore
+ * principale, grigi neutri, ombre morbide, angoli 8/12px, font Geist.
  */
+
+/** Scala di grigi neutra (stessa usata dal design di riferimento) */
+const gray = {
+  50: '#F9FAFB',
+  100: '#F3F4F6',
+  200: '#E5E7EB',
+  300: '#D1D5DB',
+  400: '#9CA3AF',
+  500: '#6B7280',
+  600: '#4B5563',
+  700: '#374151',
+  800: '#1F2937',
+  900: '#111827',
+  A100: '#F5F5F5',
+  A200: '#FAFAFA',
+  A400: '#9CA3AF',
+  A700: '#374151',
+} as const;
+
 export const tokens = {
+  gray,
   colors: {
-    primary: { light: '#7C8CFF', main: '#4F5BD5', dark: '#3540A8', contrastText: '#FFFFFF' },
-    secondary: { light: '#FF9FB5', main: '#E5537A', dark: '#B33A5C', contrastText: '#FFFFFF' },
-    success: { main: '#1E9E6A' },
-    warning: { main: '#E8A317' },
-    error: { main: '#D93F3F' },
-    info: { main: '#2B8FD6' },
+    /** Inchiostro: bottoni principali, chip, badge */
+    primary: { light: '#374151', main: '#111827', dark: '#030712', contrastText: '#FFFFFF' },
+    /** Navy */
+    secondary: { light: '#2E5A8C', main: '#0F3460', dark: '#0A2342', contrastText: '#FFFFFF' },
+    success: { main: '#22A06B' },
+    warning: { main: '#F5A524' },
+    /** Rosa-rosso dell'accento (prezzi scontati, errori, "Try again") */
+    error: { light: '#F07489', main: '#E94560', dark: '#C42F49', contrastText: '#FFFFFF' },
+    info: { light: '#6AA6FF', main: '#2B7FFF', dark: '#1D63D1', contrastText: '#FFFFFF' },
     /** Colore extra non presente in MUI: usabile come color="neutral" */
-    neutral: { light: '#94A3B8', main: '#64748B', dark: '#334155', contrastText: '#FFFFFF' },
+    neutral: { light: gray[400], main: gray[500], dark: gray[700], contrastText: '#FFFFFF' },
   },
-  /** Varianti più luminose usate solo in dark mode (per un contrasto leggibile su sfondo scuro) */
+  /** In dark mode l'inchiostro si inverte: bottoni chiari su sfondo scuro */
   darkColors: {
-    primary: { light: '#B4BCFF', main: '#8E9AFF', dark: '#6470E6', contrastText: '#0E1117' },
-    secondary: { light: '#FFB8C8', main: '#FF7D9E', dark: '#E5537A', contrastText: '#0E1117' },
+    primary: { light: '#FFFFFF', main: '#F3F4F6', dark: '#D1D5DB', contrastText: '#111827' },
+    secondary: { light: '#8FB4E3', main: '#5B8BC7', dark: '#2E5A8C', contrastText: '#0B0F19' },
+    error: { light: '#F8A1B0', main: '#F07489', dark: '#E94560', contrastText: '#0B0F19' },
+    neutral: { light: gray[300], main: gray[400], dark: gray[500], contrastText: '#0B0F19' },
   },
   light: {
-    background: { default: '#F7F8FB', paper: '#FFFFFF' },
-    text: { primary: '#141824', secondary: '#5B6275' },
-    divider: 'rgba(20, 24, 36, 0.10)',
+    background: { default: '#FFFFFF', paper: '#FFFFFF' },
+    text: { primary: gray[800], secondary: gray[600], disabled: gray[400] },
+    divider: gray[200],
+    inputBorder: gray[300],
+    inputBorderHover: gray[400],
+    subtle: gray.A100,
   },
   dark: {
-    background: { default: '#0E1117', paper: '#161B24' },
-    text: { primary: '#ECEFF5', secondary: '#9AA3B5' },
-    divider: 'rgba(236, 239, 245, 0.12)',
+    background: { default: '#0B0F19', paper: '#121826' },
+    text: { primary: '#F3F4F6', secondary: gray[400], disabled: gray[600] },
+    divider: 'rgba(255, 255, 255, 0.08)',
+    inputBorder: gray[700],
+    inputBorderHover: gray[500],
+    subtle: 'rgba(255, 255, 255, 0.05)',
   },
   typography: {
-    fontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
-    headingFontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
+    fontFamily: '"Geist Variable", "Geist", "Inter", "Roboto", "Helvetica", "Arial", sans-serif',
+    fontSize: 14,
   },
   shape: {
-    borderRadius: 10,
+    /** Bottoni e input */
+    borderRadius: 8,
+    /** Card, menu, dialog */
+    cardRadius: 12,
+  },
+  shadows: {
+    card: '0px 1px 3px rgba(3, 0, 71, 0.09)',
+    cardHover: '0px 8px 24px rgba(3, 0, 71, 0.08)',
+    popover: '0px 0px 24px rgba(43, 52, 69, 0.05), 0px 3px 6px rgba(43, 52, 69, 0.05)',
+    button: '0px 4px 16px rgba(43, 52, 69, 0.1)',
+    header: '0px 1px 3px rgba(125, 135, 156, 0.05), 0px 1px 2px rgba(125, 135, 156, 0.05)',
   },
   spacing: 8,
 } as const;

@@ -12,7 +12,7 @@ export interface AppThemeOptions extends ThemeOptions {
   colors?: AppColors;
 }
 
-const headings = { fontFamily: tokens.typography.headingFontFamily, fontWeight: 700 };
+const headings = { fontWeight: 700, lineHeight: 1.3 };
 
 function buildThemeOptions(colors: AppColors = {}): ThemeOptions {
   const resolved: Record<string, PaletteColorOptions> = { ...tokens.colors };
@@ -24,20 +24,25 @@ function buildThemeOptions(colors: AppColors = {}): ThemeOptions {
   return {
     cssVariables: { colorSchemeSelector: 'class' },
     colorSchemes: {
-      light: { palette: { ...resolved, background: tokens.light.background, text: tokens.light.text, divider: tokens.light.divider } },
-      dark: { palette: { ...resolvedDark, background: tokens.dark.background, text: tokens.dark.text, divider: tokens.dark.divider } },
+      light: { palette: { ...resolved, grey: tokens.gray, background: tokens.light.background, text: tokens.light.text, divider: tokens.light.divider } },
+      dark: { palette: { ...resolvedDark, grey: tokens.gray, background: tokens.dark.background, text: tokens.dark.text, divider: tokens.dark.divider } },
     },
     shape: { borderRadius: tokens.shape.borderRadius },
     spacing: tokens.spacing,
     typography: {
       fontFamily: tokens.typography.fontFamily,
-      h1: { ...headings, fontSize: '2.5rem' },
-      h2: { ...headings, fontSize: '2rem' },
+      fontSize: tokens.typography.fontSize,
+      h1: { ...headings, fontSize: '3rem', fontWeight: 800, letterSpacing: '-0.02em' },
+      h2: { ...headings, fontSize: '2.25rem', letterSpacing: '-0.01em' },
       h3: { ...headings, fontSize: '1.75rem' },
-      h4: { ...headings, fontSize: '1.5rem' },
-      h5: { ...headings, fontSize: '1.25rem' },
-      h6: { ...headings, fontSize: '1.1rem' },
-      button: { fontWeight: 600 },
+      h4: { ...headings, fontSize: '1.5rem', fontWeight: 600 },
+      h5: { ...headings, fontSize: '1.25rem', fontWeight: 600 },
+      h6: { ...headings, fontSize: '1.0625rem', fontWeight: 600 },
+      subtitle1: { fontWeight: 500 },
+      subtitle2: { fontWeight: 600 },
+      body1: { fontSize: '0.875rem' },
+      body2: { fontSize: '0.8125rem' },
+      button: { fontWeight: 500, textTransform: 'capitalize' },
     },
     components,
   };
