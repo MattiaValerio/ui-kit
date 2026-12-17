@@ -118,6 +118,18 @@ export const components: Components<Theme> = {
       sizeSmall: { fontSize: '0.75rem', fontWeight: 600 },
     },
   },
+  MuiAvatar: {
+    styleOverrides: {
+      colorDefault: ({ theme }) => ({
+        fontWeight: 600,
+        fontSize: '0.875rem',
+        color: tokens.gray[700],
+        backgroundColor: tokens.gray[200],
+        ...theme.applyStyles('dark', { color: tokens.gray[100], backgroundColor: tokens.gray[700] }),
+      }),
+      root: { fontWeight: 600, fontSize: '0.875rem' },
+    },
+  },
   MuiBadge: {
     styleOverrides: { badge: { fontWeight: 500 } },
   },

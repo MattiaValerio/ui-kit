@@ -9,7 +9,22 @@ ombre morbide, angoli 8/12px, input ampi, font Geist.
 
 | Chiaro | Scuro |
 |---|---|
-| ![light](docs/playground-light.png) | ![dark](docs/playground-dark.png) |
+| ![light](docs/demo-light.png) | ![dark](docs/demo-dark.png) |
+
+## Demo dei componenti
+
+Nella cartella `demo/` c'è una piccola app React (Vite) che mostra **tutti i componenti** con il tema:
+fondamenta (colori, tipografia, ombre), input, visualizzazione dati, feedback, superfici,
+navigazione, layout, i componenti propri della libreria e una pagina d'esempio di un negozio.
+
+```bash
+npm install
+npm run demo          # http://localhost:5173 — si aggiorna live mentre modifichi la libreria
+npm run demo:build    # sito statico in demo/dist (pubblicabile ad es. su GitHub Pages)
+```
+
+La demo importa `@tuo-scope/ui` come un progetto vero; un alias in `demo/vite.config.ts`
+la fa puntare ai sorgenti in `src/`, così non serve ricompilare la libreria.
 
 ## Cosa contiene
 
@@ -69,9 +84,19 @@ const theme = createAppTheme({
 
 ```bash
 npm install
-npm run playground   # anteprima live su http://localhost:5173
+npm run demo         # demo live su http://localhost:5173
 npm run typecheck
-npm run build        # genera dist/
+npm run build        # genera dist/ (il pacchetto da pubblicare)
+```
+
+Struttura:
+
+```
+src/            la libreria (è ciò che viene pubblicato)
+  theme/        tokens, override dei componenti, creazione del tema
+  provider/     UIProvider
+  components/   componenti propri
+demo/           app React di dimostrazione (non pubblicata)
 ```
 
 Il font **Geist** non è incluso nel pacchetto: installalo nel progetto, altrimenti si usa Inter/Roboto/Arial.

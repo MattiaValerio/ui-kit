@@ -9,7 +9,19 @@
     "skipLibCheck": true,
     "esModuleInterop": true,
     "isolatedModules": true,
-    "lib": ["ES2020", "DOM", "DOM.Iterable"]
+    "lib": [
+      "ES2020",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "paths": {
+      "@tuo-scope/ui": [
+        "./src/index.ts"
+      ]
+    }
   },
-  "include": ["src", "playground/src"]
+  "include": [
+    "src",
+    "demo/src"
+  ]
 }
