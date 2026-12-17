@@ -44,9 +44,19 @@ la fa puntare ai sorgenti in `src/`, così non serve ricompilare la libreria.
 
 ## Uso in un progetto
 
+> Il pacchetto **non è ancora pubblicato su npm**. Per usarlo in un progetto, crea il pacchetto in locale
+> e installa il file `.tgz` che ne risulta:
+
 ```bash
-npm install @mattiavalerio/ui-kit @mui/material @emotion/react @emotion/styled
+# nella cartella ui-kit
+npm run build && npm pack          # crea mattiavalerio-ui-kit-0.3.0.tgz
+
+# nel tuo progetto
+npm install ../ui-kit/mattiavalerio-ui-kit-0.3.0.tgz @mui/material @emotion/react @emotion/styled
 ```
+
+Una volta pubblicato su npm (vedi [Pubblicazione su npm](#pubblicazione-su-npm)) basterà
+`npm install @mattiavalerio/ui-kit @mui/material @emotion/react @emotion/styled`.
 
 ```tsx
 // main.tsx
@@ -194,6 +204,8 @@ I bottoni hanno `textTransform: 'capitalize'` come il riferimento ("Shop Now"). 
 in `src/theme/components.ts` (MuiButton → root) e in `createAppTheme.ts` (typography.button).
 
 ## Pubblicazione su npm
+
+_Per ora non è stata fatta: i passaggi qui sotto servono quando vorrai pubblicarlo._
 
 Il pacchetto si chiama **`@mattiavalerio/ui-kit`**: lo scope deve coincidere con il tuo **username npm**
 (`mattiavalerio`). Se su npm hai un altro username, cambia lo scope in `package.json` e in
