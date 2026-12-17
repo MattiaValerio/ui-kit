@@ -19,3 +19,6 @@ export const TuneIcon = make('M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6
 export const WarningIcon = make('M1 21h22L12 2zm12-3h-2v-2h2zm0-4h-2v-4h2z');
 export const DownloadIcon = make('M19 9h-4V3H9v6H5l7 7zM5 18v2h14v-2z');
 export const CodeIcon = make('M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6z');
+export const CalendarIcon = make('M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 16H5V10h14zm0-12H5V6h14z');
+export const ChevronLeftIcon = make('M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z');
+export const ChevronRightIcon = make('M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z');

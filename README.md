@@ -109,14 +109,14 @@ createAppTheme({ config: { scrollbarSize: 6, scrollbarTone: 'primary' } }); // 0
 
 Per applicarle a un'area con stili diversi c'è `scrollbarStyles(theme, { size, tone }, selectors)`.
 
-## MUI X: tabelle, date e calendario
+## Tabelle, date e calendario
 
-Tre entry separate, così chi non le usa non deve installare i pacchetti MUI X. Gli stili sono già nel tema: bordi, raggi, colori e modalità scura seguono la configurazione (anche dal Theme Builder).
+Tre entry separate (basate su MUI X), così chi non le usa non deve installare quei pacchetti. Gli stili sono già nel tema: bordi, raggi, colori e modalità scura seguono la configurazione (anche dal Theme Builder).
 
 | Import | Contenuto | Da installare |
 |---|---|---|
 | `@mattiavalerio/ui-kit/data-grid` | tutto `@mui/x-data-grid` + `DataTable` (italiano, paginazione 10/25/50) | `@mui/x-data-grid` |
-| `@mattiavalerio/ui-kit/date-pickers` | tutto `@mui/x-date-pickers` + `DateProvider` (dayjs in italiano) | `@mui/x-date-pickers dayjs` |
+| `@mattiavalerio/ui-kit/date-pickers` | tutto `@mui/x-date-pickers` + `DateProvider` (dayjs in italiano) + **`DateRangePicker` / `DateRangeCalendar`** propri | `@mui/x-date-pickers dayjs` |
 | `@mattiavalerio/ui-kit/scheduler` | tutto `@mui/x-scheduler` + `Scheduler` (italiano, 24h, settimana da lunedì) | `@mui/x-scheduler` (beta) |
 
 ```tsx
@@ -135,7 +135,17 @@ import { Scheduler } from '@mattiavalerio/ui-kit/scheduler';
 <Box sx={{ height: 700 }}><Scheduler events={events} onEventsChange={setEvents} /></Box>
 ```
 
-Note: le funzioni a pagamento di MUI X (DataGrid Pro/Premium, DateRangePicker, eventi ricorrenti dello Scheduler) non sono incluse. Lo Scheduler è ancora in beta e la sua API può cambiare.
+### Intervalli di date (componenti propri)
+
+`DateRangePicker` e `DateRangeCalendar` sono scritti nella libreria con i componenti di Material UI (ButtonBase, Popover, TextField) e dayjs: nessuna licenza a pagamento. Calendario a due mesi (uno su mobile), anteprima dell'intervallo al passaggio del mouse, scorciatoie ("Ultimi 7 giorni", "Mese scorso"…), `minDate`/`maxDate`, `disablePast`/`disableFuture`, `shouldDisableDate`.
+
+```tsx
+const [range, setRange] = useState<DateRange>([null, null]);
+<DateRangePicker label="Periodo" value={range} onChange={setRange} />
+<DateRangePicker label="Soggiorno" disablePast shortcuts={false} value={stay} onChange={setStay} />
+```
+
+Note: le funzioni a pagamento di MUI X (DataGrid Pro/Premium, eventi ricorrenti dello Scheduler) non sono incluse. Lo Scheduler è ancora in beta e la sua API può cambiare.
 
 ## Theme Builder
 

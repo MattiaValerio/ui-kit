@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Stack, Typography } from '@mattiavalerio/ui-kit';
 import {
-  DateCalendar, DatePicker, DateTimePicker, DigitalClock, MobileDatePicker, StaticTimePicker, TimePicker,
+  DateCalendar, DateRangeCalendar, DateRangePicker, type DateRange, DatePicker, DateTimePicker, DigitalClock, MobileDatePicker, StaticTimePicker, TimePicker,
 } from '@mattiavalerio/ui-kit/date-pickers';
 import dayjs, { type Dayjs } from 'dayjs';
 import { Demo, Section } from '../Demo';
@@ -18,8 +18,10 @@ const defaults = {
 
 export default function DatePickersSection() {
   const [date, setDate] = useState<Dayjs | null>(today);
+  const [range, setRange] = useState<DateRange>([today.subtract(3, 'day'), today.add(4, 'day')]);
+  const [stay, setStay] = useState<DateRange>([null, null]);
   return (
-    <Section title="Date e orari" description="Date & Time Pickers di MUI X con dayjs in italiano (DateProvider)">
+    <Section title="Date e orari" description="Date, orari e intervalli in italiano (serve DateProvider una volta nell'app)">
       <Demo title="DatePicker, TimePicker, DateTimePicker">
         <Stack spacing={2.5}>
           <DatePicker label="Data di consegna" value={date} onChange={setDate} />
@@ -29,6 +31,20 @@ export default function DatePickersSection() {
           <DatePicker label="Con errore" defaultValue={defaults.yesterday} disablePast />
           <DatePicker label="Disabilitato" disabled />
         </Stack>
+      </Demo>
+      <Demo title="DateRangePicker" full>
+        <Stack spacing={2.5} sx={{ maxWidth: 520 }}>
+          <DateRangePicker label="Periodo del report" value={range} onChange={setRange} />
+          <DateRangePicker label="Soggiorno (solo date future)" value={stay} onChange={setStay} disablePast shortcuts={false}
+            textFieldProps={{ helperText: 'Scegli check-in e check-out' }} />
+          <DateRangePicker label="Disabilitato" disabled />
+        </Stack>
+      </Demo>
+      <Demo title="DateRangeCalendar" full>
+        <DateRangeCalendar value={range} onChange={setRange} />
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+          {range[0] ? `Dal ${range[0].locale('it').format('D MMMM')} ${range[1] ? `al ${range[1].locale('it').format('D MMMM YYYY')}` : '…'}` : 'Nessun intervallo'}
+        </Typography>
       </Demo>
       <Demo title="DateCalendar">
         <DateCalendar value={date} onChange={setDate} />

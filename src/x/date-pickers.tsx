@@ -7,10 +7,13 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { itIT } from '@mui/x-date-pickers/locales';
 import 'dayjs/locale/it';
+import { DateLocaleContext } from './DateRange';
 
 export * from '@mui/x-date-pickers';
 export { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 export { itIT as datePickersItIT } from '@mui/x-date-pickers/locales';
+// Selettori di intervallo propri della libreria
+export * from './DateRange';
 
 export interface DateProviderProps {
   children: ReactNode;
@@ -31,7 +34,7 @@ export function DateProvider({ children, locale = 'it', localeText }: DateProvid
       adapterLocale={locale}
       localeText={{ ...itIT.components.MuiLocalizationProvider.defaultProps.localeText, ...localeText }}
     >
-      {children}
+      <DateLocaleContext.Provider value={locale}>{children}</DateLocaleContext.Provider>
     </LocalizationProvider>
   );
 }

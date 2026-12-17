@@ -46,7 +46,7 @@ const groups: { title: string; pages: Page[] }[] = [
     ],
   },
   {
-    title: 'MUI X',
+    title: 'Avanzati',
     pages: [
       { id: 'data-grid', label: 'Tabelle dati', icon: DataGridIcon, Component: DataGridSection },
       { id: 'date', label: 'Date e orari', icon: EventIcon, Component: DatePickersSection },

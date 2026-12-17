@@ -42,8 +42,8 @@ const columns: GridColDef<Order>[] = [
 
 export default function DataGridSection() {
   return (
-    <Section title="Tabelle dati" description="DataGrid di MUI X: ordinamento, filtri, paginazione e selezione, con lo stile della libreria">
-      <Demo title="DataTable (DataGrid con default in italiano)" full>
+    <Section title="Tabelle dati" description="Ordinamento, filtri, paginazione, selezione ed esportazione">
+      <Demo title="DataTable" full>
         <Box sx={{ height: 640 }}>
           <DataTable rows={rows} columns={columns} checkboxSelection showToolbar rowHeight={60} />
         </Box>

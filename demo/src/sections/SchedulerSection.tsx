@@ -20,8 +20,8 @@ const initialEvents: SchedulerEvent[] = [
 export default function SchedulerSection() {
   const [events, setEvents] = useState(initialEvents);
   return (
-    <Section title="Calendario" description="Scheduler di MUI X (beta): vista giorno, settimana, mese e agenda, con eventi trascinabili">
-      <Demo title="Scheduler (EventCalendar in italiano)" full>
+    <Section title="Calendario" description="Vista giorno, settimana, mese e agenda, con eventi trascinabili e ridimensionabili">
+      <Demo title="Scheduler" full>
         <Box sx={{ height: 720 }}>
           <Scheduler events={events} onEventsChange={setEvents} defaultView="week" areEventsDraggable areEventsResizable />
         </Box>
