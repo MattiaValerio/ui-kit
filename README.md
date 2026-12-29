@@ -85,6 +85,22 @@ Poi:
 npm install @mattiavalerio/ui-kit @mui/material @emotion/react @emotion/styled
 ```
 
+> GitHub Packages non restituisce `peerDependenciesMeta`, quindi il package manager considera obbligatorie
+> anche le peer dependencies opzionali (i pacchetti MUI X e `dayjs`). Con pnpm si ripristinano in
+> `pnpm-workspace.yaml`:
+>
+> ```yaml
+> packageExtensions:
+>   '@mattiavalerio/ui-kit':
+>     peerDependenciesMeta:
+>       '@mui/icons-material': { optional: true }
+>       '@mui/x-charts': { optional: true }
+>       '@mui/x-data-grid': { optional: true }
+>       '@mui/x-date-pickers': { optional: true }
+>       '@mui/x-scheduler': { optional: true }
+>       dayjs: { optional: true }
+> ```
+
 ```tsx
 // main.tsx
 import { UIProvider } from '@mattiavalerio/ui-kit';
