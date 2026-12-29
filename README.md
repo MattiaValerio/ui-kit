@@ -64,19 +64,26 @@ la fa puntare ai sorgenti in `src/`, così non serve ricompilare la libreria.
 
 ## Uso in un progetto
 
-> Il pacchetto **non è ancora pubblicato su npm**. Per usarlo in un progetto, crea il pacchetto in locale
-> e installa il file `.tgz` che ne risulta:
+Il pacchetto è pubblicato su **GitHub Packages**, che richiede l'autenticazione anche per i pacchetti pubblici.
 
-```bash
-# nella cartella ui-kit
-npm run build && npm pack          # crea mattiavalerio-ui-kit-0.3.0.tgz
+Nel progetto, crea un `.npmrc` (senza token, si può committare):
 
-# nel tuo progetto
-npm install ../ui-kit/mattiavalerio-ui-kit-0.3.0.tgz @mui/material @emotion/react @emotion/styled
+```ini
+@mattiavalerio:registry=https://npm.pkg.github.com
 ```
 
-Una volta pubblicato su npm (vedi [Pubblicazione su npm](#pubblicazione-su-npm)) basterà
-`npm install @mattiavalerio/ui-kit @mui/material @emotion/react @emotion/styled`.
+Il token va nella configurazione utente, mai nel repository: un *personal access token (classic)* con il
+permesso `read:packages`.
+
+```bash
+npm config set //npm.pkg.github.com/:_authToken IL_TUO_TOKEN
+```
+
+Poi:
+
+```bash
+npm install @mattiavalerio/ui-kit @mui/material @emotion/react @emotion/styled
+```
 
 ```tsx
 // main.tsx
@@ -285,29 +292,14 @@ I bottoni hanno `textTransform: 'capitalize'` come il riferimento ("Shop Now"). 
 "Procedi Al Pagamento": se preferisci il testo così com'è, cambia `textTransform` in `'none'`
 in `src/theme/components.ts` (MuiButton → root) e in `createAppTheme.ts` (typography.button).
 
-## Pubblicazione su npm
+## Pubblicazione
 
-_Per ora non è stata fatta: i passaggi qui sotto servono quando vorrai pubblicarlo._
+Il pacchetto viene pubblicato su GitHub Packages dal workflow `publish.yml` quando crei una Release:
 
-Il pacchetto si chiama **`@mattiavalerio/ui-kit`**: lo scope deve coincidere con il tuo **username npm**
-(`mattiavalerio`). Se su npm hai un altro username, cambia lo scope in `package.json` e in
-`src/theme/config.ts` (`PACKAGE_NAME`, usato nel codice generato dal Theme Builder).
-
-**Automatica (consigliata)** con il workflow `.github/workflows/publish.yml`:
-
-1. Su npmjs.com crea un *Granular Access Token* con permesso di pubblicazione sullo scope.
-2. Su GitHub: Settings → Secrets and variables → Actions → **New repository secret** `NPM_TOKEN`.
-3. Aggiorna la versione e crea la release:
-   ```bash
-   npm version minor        # 0.3.0 → 0.4.0, crea commit e tag v0.4.0
-   git push --follow-tags
-   ```
-   poi su GitHub → Releases → *Draft a new release* sul tag `v0.4.0` → **Publish**.
-   Il workflow controlla che tag e versione coincidano, esegue typecheck e build e pubblica.
-
-**Manuale**:
 ```bash
-npm login
-npm run release:check    # typecheck + build + anteprima dei file pubblicati
-npm publish --access public
+npm version minor        # 0.3.0 → 0.4.0, crea commit e tag v0.4.0
+git push --follow-tags
 ```
+
+poi su GitHub → Releases → *Draft a new release* sul tag `v0.4.0` → **Publish**.
+Il workflow controlla che tag e versione coincidano, esegue typecheck e build e pubblica.
