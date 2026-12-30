@@ -1,6 +1,6 @@
 {
   "name": "@mattiavalerio/ui-kit",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "UI kit personale basato su Material UI: tema custom chiaro/scuro, componenti pronti e Theme Builder",
   "keywords": [
     "react",
