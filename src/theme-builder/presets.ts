@@ -18,11 +18,11 @@ export const themePresets: ThemePreset[] = [
     borderRadius: 10, cardRadius: 16, buttonTextTransform: 'none',
   }),
   preset('Emerald', {
-    colors: { primary: '#059669', secondary: '#0F766E', error: '#DC2626' },
+    colors: { primary: '#047857', secondary: '#0F766E', error: '#DC2626' },
     borderRadius: 999, cardRadius: 20, buttonTextTransform: 'none',
   }),
   preset('Sunset', {
-    colors: { primary: '#EA580C', secondary: '#7C3AED', error: '#E11D48' },
+    colors: { primary: '#C2410C', secondary: '#7C3AED', error: '#E11D48' },
     borderRadius: 6, cardRadius: 10, shadowStyle: 'elevated',
   }),
   preset('Minimal', {
